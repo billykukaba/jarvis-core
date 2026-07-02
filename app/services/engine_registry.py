@@ -1,4 +1,27 @@
 from app.achievements.achievement_service_engine import AchievementServiceEngine
+from app.agi_orchestrator.agi_orchestrator_engine import AGIOrchestratorEngine
+from app.jarvis_agi_core.jarvis_agi_core_engine import JarvisAGICoreEngine
+from app.jarvis_final_system_completion.jarvis_final_system_completion_engine import (
+    JarvisFinalSystemCompletionEngine,
+)
+from app.jarvis_core_final_integration.jarvis_core_final_integration_engine import (
+    JarvisCoreFinalIntegrationEngine,
+)
+from app.jarvis_backup_recovery_manager.jarvis_backup_recovery_manager_engine import (
+    JarvisBackupRecoveryManagerEngine,
+)
+from app.jarvis_security_manager.jarvis_security_manager_engine import (
+    JarvisSecurityManagerEngine,
+)
+from app.jarvis_deployment_manager.jarvis_deployment_manager_engine import (
+    JarvisDeploymentManagerEngine,
+)
+from app.jarvis_runtime_manager.jarvis_runtime_manager_engine import (
+    JarvisRuntimeManagerEngine,
+)
+from app.jarvis_autonomous_core.jarvis_autonomous_core_engine import (
+    JarvisAutonomousCoreEngine,
+)
 from app.autonomous_action_engine.autonomous_action_engine_engine import (
     AutonomousActionEngine,
 )
@@ -59,20 +82,39 @@ from app.facial_expressions.facial_expression_service_engine import (
 )
 from app.goal_tracker.goal_tracker_engine import GoalTrackerEngine
 from app.goals.goal_service_engine import GoalServiceEngine
+from app.general_ai_core.general_ai_core_engine import GeneralAICoreEngine
 from app.goal_execution_agent.goal_execution_agent_engine import GoalExecutionAgentEngine
 from app.habits.habit_service_engine import HabitServiceEngine
 from app.history.history_engine import HistoryEngine
 from app.image_understanding_agent.image_understanding_agent_engine import (
     ImageUnderstandingAgentEngine,
 )
+from app.infinite_memory_engine.infinite_memory_engine_engine import (
+    InfiniteMemoryEngine,
+)
 from app.interests.interest_service_engine import InterestServiceEngine
 from app.intelligence_quotient_tracker.intelligence_quotient_tracker_engine import (
     IntelligenceQuotientTrackerEngine,
 )
 from app.journals.journal_service_engine import JournalServiceEngine
+from app.jarvis_unified_memory.jarvis_unified_memory_engine import (
+    JarvisUnifiedMemoryEngine,
+)
+from app.jarvis_unified_agent_network.jarvis_unified_agent_network_engine import (
+    JarvisUnifiedAgentNetworkEngine,
+)
+from app.jarvis_unified_voice_system.jarvis_unified_voice_system_engine import (
+    JarvisUnifiedVoiceSystemEngine,
+)
+from app.jarvis_unified_vision_system.jarvis_unified_vision_system_engine import (
+    JarvisUnifiedVisionSystemEngine,
+)
 from app.knowledge.knowledge_engine import KnowledgeEngine
 from app.knowledge_gap_detector.knowledge_gap_detector_engine import (
     KnowledgeGapDetectorEngine,
+)
+from app.knowledge_graph_engine.knowledge_graph_engine_engine import (
+    KnowledgeGraphEngine,
 )
 from app.learning.learning_engine import LearningEngine
 from app.learning_tracker.learning_tracker_engine import LearningTrackerEngine
@@ -82,6 +124,7 @@ from app.languages.language_service_engine import LanguageServiceEngine
 from app.long_term_memory.long_term_memory_engine import LongTermMemoryEngine
 from app.memory.memory_engine import MemoryEngine
 from app.memberships.membership_service_engine import MembershipServiceEngine
+from app.meta_learning_engine.meta_learning_engine_engine import MetaLearningEngine
 from app.multi_agent_coordinator.multi_agent_coordinator_engine import (
     MultiAgentCoordinatorEngine,
 )
@@ -149,7 +192,13 @@ from app.skills.skill_service_engine import SkillServiceEngine
 from app.spreadsheet_reader_agent.spreadsheet_reader_agent_engine import (
     SpreadsheetReaderAgentEngine,
 )
+from app.strategic_thinking_engine.strategic_thinking_engine_engine import (
+    StrategicThinkingEngine,
+)
 from app.speech_to_text_agent.speech_to_text_agent_engine import SpeechToTextAgentEngine
+from app.system_intelligence_hub.system_intelligence_hub_engine import (
+    SystemIntelligenceHubEngine,
+)
 from app.text_to_speech_agent.text_to_speech_agent_engine import TextToSpeechAgentEngine
 from app.skill_evolution_engine.skill_evolution_engine import SkillEvolutionEngine
 from app.task_manager.task_manager_engine import TaskManagerEngine
@@ -164,6 +213,7 @@ from app.voice_emotion_mappings.voice_emotion_mapping_engine import (
     VoiceEmotionMappingEngine,
 )
 from app.voice_personalities.voice_personality_engine import VoicePersonalityEngine
+from app.world_model_engine.world_model_engine_engine import WorldModelEngine
 from app.website_automation_agent.website_automation_agent_engine import (
     WebsiteAutomationAgentEngine,
 )
@@ -172,6 +222,15 @@ from app.workflow_engine.workflow_engine import WorkflowEngine
 
 presence_engine = PresenceEngine()
 achievement_service_engine = AchievementServiceEngine()
+agi_orchestrator = AGIOrchestratorEngine()
+jarvis_agi_core = JarvisAGICoreEngine()
+jarvis_core_final_integration = JarvisCoreFinalIntegrationEngine()
+jarvis_final_system_completion = JarvisFinalSystemCompletionEngine()
+jarvis_deployment_manager = JarvisDeploymentManagerEngine()
+jarvis_security_manager = JarvisSecurityManagerEngine()
+jarvis_backup_recovery_manager = JarvisBackupRecoveryManagerEngine()
+jarvis_runtime_manager = JarvisRuntimeManagerEngine()
+jarvis_autonomous_core = JarvisAutonomousCoreEngine()
 activity_recognition_agent_engine = ActivityRecognitionAgentEngine()
 autonomous_action_engine = AutonomousActionEngine()
 autonomous_research_engine = AutonomousResearchEngine()
@@ -180,6 +239,10 @@ award_service_engine = AwardServiceEngine()
 habit_engine = HabitEngine()
 habit_service_engine = HabitServiceEngine()
 journal_service_engine = JournalServiceEngine()
+jarvis_unified_memory = JarvisUnifiedMemoryEngine()
+jarvis_unified_agent_network = JarvisUnifiedAgentNetworkEngine()
+jarvis_unified_voice_system = JarvisUnifiedVoiceSystemEngine()
+jarvis_unified_vision_system = JarvisUnifiedVisionSystemEngine()
 memory_engine = MemoryEngine()
 membership_service_engine = MembershipServiceEngine()
 multi_agent_coordinator_engine = MultiAgentCoordinatorEngine()
@@ -187,9 +250,11 @@ context_engine = ContextEngine()
 context_fusion_engine = ContextFusionEngine()
 knowledge_engine = KnowledgeEngine()
 knowledge_gap_detector_engine = KnowledgeGapDetectorEngine()
+knowledge_graph_engine = KnowledgeGraphEngine()
 learning_engine = LearningEngine()
 learning_tracker_engine = LearningTrackerEngine()
 learning_planner_engine = LearningPlannerEngine()
+meta_learning_engine = MetaLearningEngine()
 license_service_engine = LicenseServiceEngine()
 language_service_engine = LanguageServiceEngine()
 mood_engine = MoodEngine()
@@ -226,9 +291,11 @@ personal_knowledge_base_agent_engine = PersonalKnowledgeBaseAgentEngine()
 goal_engine = GoalEngine()
 goal_tracker_engine = GoalTrackerEngine()
 goal_service_engine = GoalServiceEngine()
+general_ai_core = GeneralAICoreEngine()
 goal_execution_agent_engine = GoalExecutionAgentEngine()
 history_engine = HistoryEngine()
 image_understanding_agent_engine = ImageUnderstandingAgentEngine()
+infinite_memory_engine = InfiniteMemoryEngine()
 interest_service_engine = InterestServiceEngine()
 intelligence_quotient_tracker_engine = IntelligenceQuotientTrackerEngine()
 long_term_memory_engine = LongTermMemoryEngine()
@@ -257,7 +324,9 @@ scheduler_engine = SchedulerEngine()
 screen_analysis_agent_engine = ScreenAnalysisAgentEngine()
 skill_service_engine = SkillServiceEngine()
 speech_to_text_agent_engine = SpeechToTextAgentEngine()
+system_intelligence_hub = SystemIntelligenceHubEngine()
 spreadsheet_reader_agent_engine = SpreadsheetReaderAgentEngine()
+strategic_thinking_engine = StrategicThinkingEngine()
 text_to_speech_agent_engine = TextToSpeechAgentEngine()
 skill_evolution_engine = SkillEvolutionEngine()
 task_manager_engine = TaskManagerEngine()
@@ -266,6 +335,7 @@ testimonial_service_engine = TestimonialServiceEngine()
 conversation_history = ConversationHistory(limit=50)
 tool_engine = ToolEngine()
 websearch_engine = WebSearchEngine()
+world_model_engine = WorldModelEngine()
 website_automation_agent_engine = WebsiteAutomationAgentEngine()
 workflow_engine = WorkflowEngine()
 
