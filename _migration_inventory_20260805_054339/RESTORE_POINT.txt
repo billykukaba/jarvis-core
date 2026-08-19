@@ -1,0 +1,4 @@
+﻿FUNET root: C:\Users\dev_prl_pro\funet
+JARVIS CORE root: C:\Users\dev_prl_pro\jarvis_core
+Backup branches: backup/pre-jarvis-separation-20260805_054339
+Created: 20260805_054339

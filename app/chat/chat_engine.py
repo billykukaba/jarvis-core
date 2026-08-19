@@ -46,50 +46,112 @@ class ChatEngine:
         )
 
     def generate_reply(self, user_id: str, message: str) -> str:
+        return self.generate_funet_reply(user_id=user_id, message=message)
+
+    def generate_funet_reply(
+        self,
+        *,
+        user_id: str,
+        message: str,
+        screen: str = "",
+        snapshot: dict[str, Any] | None = None,
+    ) -> str:
         context = self.build_context_summary(user_id)
-        name = self._display_name(user_id)
-        reply_parts = [self._greeting(name, message)]
+        normalized = message.strip().lower()
+        name = self._display_name(user_id, snapshot)
+        reply_parts: list[str] = []
 
-        mood_reply = self._mood_reply(context.mood)
-        if mood_reply:
-            reply_parts.append(mood_reply)
+        greeting = self._french_greeting(name, normalized)
+        if greeting:
+            reply_parts.append(greeting)
 
-        favorite_music = context.memories.get("favorite_music")
-        if favorite_music:
-            reply_parts.append(f"I remember you like {favorite_music} music.")
+        screen_hint = self._screen_context(screen)
+        if screen_hint:
+            reply_parts.append(screen_hint)
 
-        active_goals = [goal for goal in context.goals if not goal.completed]
-        completed_goals = [goal for goal in context.goals if goal.completed]
+        help_reply = self._help_reply(normalized)
+        if help_reply:
+            reply_parts.append(help_reply)
+        else:
+            mood_reply = self._french_mood_reply(context.mood)
+            if mood_reply:
+                reply_parts.append(mood_reply)
 
-        if active_goals:
-            reply_parts.append(f"How is your {active_goals[0].title} goal progressing?")
-        elif completed_goals:
-            reply_parts.append(f"Congratulations again on completing {completed_goals[0].title}.")
+        if not help_reply and self._asks_capabilities(normalized):
+            reply_parts.append(self._capabilities_reply())
 
-        if context.habit_prediction.predicted_activity:
+        if not reply_parts:
             reply_parts.append(
-                f"It may also be a good time for {context.habit_prediction.predicted_activity}."
+                f"{name}, je t'écoute. Tu peux me demander une action FUNET "
+                "ou poser une question sur les tendances."
             )
-
-        history_reply = self._history_reply(context.conversation_history)
-        if history_reply:
-            reply_parts.append(history_reply)
-
-        if len(reply_parts) == 1:
-            reply_parts.append("How can I help you today?")
 
         reply = " ".join(reply_parts)
         self._conversation_history.add_message(user_id, "user", message)
         self._conversation_history.add_message(user_id, "jarvis", reply)
-
         return reply
 
     def get_history(self, user_id: str) -> list[ConversationMessage]:
         return self._conversation_history.get_messages(user_id)
 
     @staticmethod
-    def _display_name(user_id: str) -> str:
+    def _display_name(user_id: str, snapshot: dict[str, Any] | None) -> str:
+        if snapshot and snapshot.get("user_name"):
+            return str(snapshot["user_name"])
         return user_id.replace("_", " ").replace("-", " ").title()
+
+    @staticmethod
+    def _french_greeting(name: str, message: str) -> str | None:
+        if any(word in message for word in ("salut", "bonjour", "bonsoir", "coucou", "hey")):
+            return f"Bonjour {name}."
+        return None
+
+    @staticmethod
+    def _screen_context(screen: str) -> str | None:
+        if not screen:
+            return None
+        labels = {
+            "home": "Tu es sur Home.",
+            "flow": "Tu es sur Flow.",
+            "chat": "Tu es sur Chat.",
+            "fusion": "Tu es sur Fusion.",
+            "me": "Tu es sur ton profil.",
+            "jarvis": "Tu es dans l'espace Jarvis.",
+        }
+        return labels.get(screen.lower())
+
+    @staticmethod
+    def _help_reply(message: str) -> str | None:
+        if any(token in message for token in ("aide", "help", "comment ca marche", "comment ça marche")):
+            return (
+                "Je peux ouvrir Home, Chat ou Flow, publier, chercher un utilisateur, "
+                "ou te résumer les tendances FUNET."
+            )
+        return None
+
+    @staticmethod
+    def _asks_capabilities(message: str) -> bool:
+        return any(
+            token in message
+            for token in ("que peux tu", "que peux-tu", "tu fais quoi")
+        )
+
+    @staticmethod
+    def _capabilities_reply() -> str:
+        return (
+            "Je suis Jarvis, l'assistant intelligent officiel de FUNET. "
+            "Je t'aide à naviguer, répondre aux questions et exécuter des commandes."
+        )
+
+    @staticmethod
+    def _french_mood_reply(mood: MoodRecord) -> str | None:
+        if mood.mood == Mood.HAPPY:
+            return "Tu as l'air en forme aujourd'hui."
+        if mood.mood == Mood.TIRED:
+            return "On peut rester simple et efficace."
+        if mood.mood == Mood.SAD:
+            return "Je reste discret et je t'accompagne au rythme que tu veux."
+        return None
 
     @staticmethod
     def _greeting(name: str, message: str) -> str:

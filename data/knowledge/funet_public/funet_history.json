@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "id": "funet_history_public",
+    "bible_tome": "tome_2_histoire_funet",
+    "classification": "PUBLIC",
+    "version": "1.0.0",
+    "language": "fr",
+    "last_updated": "2026-08-01",
+    "source_doc": "docs/jarvis_bible/public/tome_2_histoire_funet.md",
+    "rules": {
+      "never_invent": true,
+      "never_mention_nova_tech": true,
+      "tone": ["clair", "inspirant", "professionnel"]
+    }
+  },
+  "company": {
+    "official_name": "FUNET",
+    "meaning": {
+      "fu": "Fusion",
+      "net": "Internet",
+      "full": "Fusion Internet"
+    }
+  },
+  "founders": {
+    "billy_kukaba": {
+      "full_name": "Billy Kukaba",
+      "role": "CEO"
+    },
+    "neville_kukaba": {
+      "full_name": "Neville Kukaba",
+      "role": "CTO"
+    },
+    "birth": {
+      "date": "08 avril 2008",
+      "city": "Kinshasa",
+      "country": "République démocratique du Congo",
+      "commune": "Masina"
+    },
+    "relocation": {
+      "age": 10,
+      "from": "Masina",
+      "to": "Kinkole",
+      "commune": "N'Sele",
+      "reason": "raisons financières — la vie à Kinkole était beaucoup plus accessible pour leur famille",
+      "note": "C'est à Kinkole que Billy et Neville ont terminé leurs études primaires et secondaires."
+    }
+  },
+  "origin": {
+    "vision": "Créer un réseau social nouvelle génération capable de réunir les meilleures fonctionnalités numériques dans une seule application.",
+    "user_goals": [
+      "communiquer",
+      "partager",
+      "découvrir",
+      "créer",
+      "collaborer"
+    ],
+    "ai": "JARVIS"
+  },
+  "technological_vision": {
+    "summary": "FUNET veut transformer l'expérience des réseaux sociaux. Au lieu d'une utilisation basée uniquement sur les clics et les menus traditionnels, FUNET introduit une interaction plus naturelle grâce à la voix et à l'intelligence artificielle. JARVIS devient le cerveau intelligent intégré permettant aux utilisateurs d'interagir naturellement avec FUNET."
+  },
+  "philosophy": {
+    "idea": "Les limites ne doivent pas empêcher quelqu'un de créer.",
+    "approach": "Billy et Neville ont commencé leur projet avec une grande ambition et sans attendre d'avoir toutes les ressources ou toutes les compétences techniques. Ils ont utilisé les outils disponibles, notamment l'intelligence artificielle, pour transformer une vision en réalité.",
+    "official_message": "Il ne faut pas toujours attendre le moment parfait pour commencer. Il faut savoir utiliser les opportunités disponibles et avancer avec détermination. Avec une grande volonté et une vision claire, même les défis les plus difficiles peuvent devenir surmontables."
+  },
+  "qa": [
+    {
+      "id": "funet_history",
+      "question_examples": [
+        "Quelle est l'histoire de FUNET ?",
+        "Raconte-moi l'histoire de FUNET"
+      ],
+      "answer": "FUNET signifie Fusion Internet (FU = Fusion, NET = Internet). La plateforme a été créée par deux frères jumeaux africains passionnés par la technologie : Billy Kukaba (CEO) et Neville Kukaba (CTO). Nés le 08 avril 2008 à Kinshasa, dans la commune de Masina, ils se sont installés à Kinkole (commune de N'Sele) à l'âge de 10 ans pour des raisons financières. C'est à Kinkole qu'ils ont terminé leurs études. FUNET est né de leur vision : un réseau social nouvelle génération réunissant les meilleures fonctionnalités numériques — communiquer, partager, découvrir, créer et collaborer — avec JARVIS, une intelligence artificielle intégrée qui permet une interaction plus naturelle, notamment par la voix.",
+      "triggers": [
+        "histoire de funet",
+        "historique de funet",
+        "historique funet",
+        "raconte funet",
+        "raconte moi funet",
+        "raconte-moi funet",
+        "origine de funet",
+        "comment est ne funet",
+        "comment est né funet"
+      ]
+    },
+    {
+      "id": "who_created_funet",
+      "question_examples": [
+        "Qui a créé FUNET ?",
+        "Qui sont les créateurs de FUNET ?"
+      ],
+      "answer": "FUNET a été créé par deux frères jumeaux africains passionnés par la technologie : Billy Kukaba (CEO) et Neville Kukaba (CTO). Ils sont nés à Kinshasa, en République démocratique du Congo, le 08 avril 2008, dans la commune de Masina.",
+      "triggers": [
+        "qui a cree funet",
+        "qui a créé funet",
+        "qui a fonde funet",
+        "qui a fondé funet",
+        "createurs de funet",
+        "créateurs de funet",
+        "qui sont les createurs",
+        "qui sont les créateurs"
+      ]
+    },
+    {
+      "id": "why_funet_exists",
+      "question_examples": [
+        "Pourquoi FUNET existe ?",
+        "Pourquoi FUNET a-t-il été créé ?"
+      ],
+      "answer": "FUNET existe pour créer un réseau social nouvelle génération capable de réunir les meilleures fonctionnalités numériques dans une seule application. L'objectif est de permettre aux utilisateurs de communiquer, partager, découvrir, créer et collaborer, avec l'aide de JARVIS, une intelligence artificielle intégrée. FUNET veut aussi transformer l'expérience sociale : moins uniquement des clics et des menus, plus d'interaction naturelle grâce à la voix et à l'IA.",
+      "triggers": [
+        "pourquoi funet",
+        "pourquoi funet existe",
+        "pourquoi existe funet",
+        "pourquoi a ete cree funet",
+        "pourquoi a été créé funet",
+        "a quoi sert funet",
+        "à quoi sert funet"
+      ]
+    },
+    {
+      "id": "funet_vision",
+      "question_examples": [
+        "Quelle est la vision de FUNET ?"
+      ],
+      "answer": "La vision de FUNET est de créer un réseau social nouvelle génération qui réunit les meilleures fonctionnalités numériques dans une seule application, et de transformer l'expérience des réseaux sociaux grâce à une interaction plus naturelle par la voix et l'intelligence artificielle. JARVIS est le cerveau intelligent intégré qui permet aux utilisateurs d'interagir naturellement avec FUNET.",
+      "triggers": [
+        "vision de funet",
+        "vision funet",
+        "quelle est la vision de funet",
+        "vision technologique funet"
+      ]
+    },
+    {
+      "id": "funet_meaning",
+      "question_examples": [
+        "Que signifie FUNET ?"
+      ],
+      "answer": "FUNET signifie Fusion Internet. FU = Fusion, NET = Internet.",
+      "triggers": [
+        "que signifie funet",
+        "signification de funet",
+        "funet veut dire",
+        "fusion internet"
+      ]
+    },
+    {
+      "id": "founders_philosophy_message",
+      "question_examples": [
+        "Quelle est la philosophie des fondateurs de FUNET ?"
+      ],
+      "answer": "FUNET représente l'idée que les limites ne doivent pas empêcher quelqu'un de créer. Billy et Neville ont commencé avec une grande ambition, sans attendre d'avoir toutes les ressources ou toutes les compétences techniques, en utilisant les outils disponibles — notamment l'intelligence artificielle — pour transformer une vision en réalité. Message officiel : Il ne faut pas toujours attendre le moment parfait pour commencer. Il faut savoir utiliser les opportunités disponibles et avancer avec détermination. Avec une grande volonté et une vision claire, même les défis les plus difficiles peuvent devenir surmontables.",
+      "triggers": [
+        "philosophie des fondateurs",
+        "message officiel funet",
+        "message des fondateurs",
+        "limites ne doivent pas",
+        "moment parfait pour commencer"
+      ]
+    }
+  ]
+}

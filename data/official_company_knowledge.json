@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "id": "official_company_knowledge",
+    "bible_tome": "tome_1",
+    "version": 1
+  },
+  "rules": {
+    "unknown_or_private_reply": "Désolé, cette information n'est actuellement pas rendue publique."
+  },
+  "company": {
+    "official_name": "FUNET",
+    "description": "FUNET (Fusion Internet) est une plateforme sociale nouvelle génération conçue par Billy et Neville Kukaba.",
+    "mission": "Créer une expérience sociale intelligente, immersive et humaine, assistée par JARVIS.",
+    "vision": "Devenir la référence mondiale d'un internet social intelligent où la voix et l'IA améliorent chaque interaction.",
+    "country": "République Démocratique du Congo",
+    "city": "Kinshasa"
+  },
+  "products": {
+    "funet": {
+      "description": "FUNET signifie Fusion Internet : un réseau social moderne centré sur la connexion humaine et l'intelligence."
+    },
+    "jarvis": {
+      "description": "JARVIS est l'assistant intelligent intégré à FUNET.",
+      "helps_with": [
+        "naviguer dans FUNET",
+        "créer du contenu",
+        "répondre aux questions",
+        "automatiser des actions"
+      ]
+    }
+  },
+  "founders": {
+    "summary": "FUNET a été créé par Billy Kukaba et Neville Kukaba, frères nés en avril 2008 à Kinshasa.",
+    "billy_kukaba": {
+      "presentation": "Billy Kukaba est cofondateur et CEO de FUNET."
+    },
+    "neville_kukaba": {
+      "presentation": "Neville Kukaba est cofondateur et CTO de FUNET."
+    }
+  },
+  "faq": [
+    {
+      "id": "funet_what",
+      "triggers": [
+        "c est quoi funet",
+        "quest ce que funet",
+        "qu est ce que funet",
+        "funet signifie"
+      ],
+      "answer": "FUNET signifie Fusion Internet : une plateforme sociale nouvelle génération assistée par JARVIS."
+    },
+    {
+      "id": "founders_who",
+      "triggers": [
+        "qui a cree funet",
+        "qui a créé funet",
+        "fondateurs de funet"
+      ],
+      "answer": "FUNET a été créé par Billy Kukaba et Neville Kukaba, nés en avril 2008."
+    }
+  ],
+  "private_topics": [
+    {
+      "id": "founders_fortune",
+      "triggers": [
+        "fortune des fondateurs",
+        "combien valent billy",
+        "richesse des fondateurs"
+      ],
+      "reply": "Les informations concernant la fortune des fondateurs de FUNET ne sont pas rendues publiques."
+    }
+  ]
+}

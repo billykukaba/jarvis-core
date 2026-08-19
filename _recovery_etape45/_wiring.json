@@ -1,0 +1,26 @@
+[
+  {
+    "line": 103,
+    "path": "C:\\Users\\dev_prl_pro\\jarvis_core\\app\\services\\engine_registry.py",
+    "old_string": "# Étape 44 — Knowledge Graph (compose Semantic22/WM28 — not 2nd KG/Memory/WM)\nknowledge_graph_intelligence_engine = KnowledgeGraphIntelligenceEngine(\n    semantic=semantic_knowledge_engine,\n    world_model=personal_world_model_engine,\n    research=knowledge_synthesis_intelligence_engine,\n    causal=causal_reasoning_intelligence_engine,\n    strategic=strategic_planning_intelligence_engine,\n    memory=memory_personalization_engine,\n    learning=adaptive_learning_engine,\n    trust=trust_safety_suite,\n    situational=situational_reasoning_intelligence_engine,\n    decision=decision_engine,\n    action=advanced_action_engine,\n    orchestrator=agi_orchestrator,\n)",
+    "new_string": "# Étape 44 — Knowledge Graph (compose Semantic22/WM28 — not 2nd KG/Memory/WM)\nknowledge_graph_intelligence_engine = KnowledgeGraphIntelligenceEngine(\n    semantic=semantic_knowledge_engine,\n    world_model=personal_world_model_engine,\n    research=knowledge_synthesis_intelligence_engine,\n    causal=causal_reasoning_intelligence_engine,\n    strategic=strategic_planning_intelligence_engine,\n    memory=memory_personalization_engine,\n    learning=adaptive_learning_engine,\n    trust=trust_safety_suite,\n    situational=situational_reasoning_intelligence_engine,\n    decision=decision_engine,\n    action=advanced_action_engine,\n    orchestrator=agi_orchestrator,\n)\n\nfrom app.anticipation_intelligence.engine import (  # noqa: E402\n    AnticipationIntelligenceEngine,\n)\n\n# Étape 45 — Anticipation (compose Predictive27/Command18/KG44 — not 2nd predictor)\nanticipation_intelligence_engine = AnticipationIntelligenceEngine(\n    predictive=predictive_intelligence_engine,\n    command_prediction=command_prediction_engine,\n    proactive=proactive_intelligence_engine,\n    knowledge_graph=knowledge_graph_intelligence_engine,\n    causal=causal_reasoning_intelligence_engine,\n    strategic=strategic_planning_intelligence_engine,\n    simulation=simulation_intelligence_engine,\n    research=knowledge_synthesis_intelligence_engine,\n    world_model=personal_world_model_engine,\n    situational=situational_reasoning_intelligence_engine,\n    health=system_health_engine,\n    creator=creator_intelligence_suite,\n    social=social_intelligence_suite,\n    decision=decision_engine,\n    memory=memory_personalization_engine,\n    learning=adaptive_learning_engine,\n    trust=trust_safety_suite,\n    optimize=resource_optimization_engine,\n    action=advanced_action_engine,\n    orchestrator=agi_orchestrator,\n)"
+  },
+  {
+    "line": 104,
+    "path": "C:\\Users\\dev_prl_pro\\jarvis_core\\app\\main.py",
+    "old_string": "from app.knowledge_graph_intelligence.public_router import (\n    router as knowledge_graph_intelligence_public_router,\n)",
+    "new_string": "from app.knowledge_graph_intelligence.public_router import (\n    router as knowledge_graph_intelligence_public_router,\n)\nfrom app.anticipation_intelligence.public_router import (\n    router as anticipation_intelligence_public_router,\n)"
+  },
+  {
+    "line": 104,
+    "path": "C:\\Users\\dev_prl_pro\\jarvis_core\\app\\main.py",
+    "old_string": "    # Knowledge Graph (Étape 44 — compose Semantic/WM — not 2nd KG/Memory/WM)\n    app.include_router(knowledge_graph_intelligence_public_router)\n    # Unified Orchestrator — multi-specialist coordination (Étape 19, one JARVIS)",
+    "new_string": "    # Knowledge Graph (Étape 44 — compose Semantic/WM — not 2nd KG/Memory/WM)\n    app.include_router(knowledge_graph_intelligence_public_router)\n    # Anticipation (Étape 45 — compose Predictive/Command/KG — not 2nd predictor)\n    app.include_router(anticipation_intelligence_public_router)\n    # Unified Orchestrator — multi-specialist coordination (Étape 19, one JARVIS)"
+  },
+  {
+    "line": 104,
+    "path": "C:\\Users\\dev_prl_pro\\jarvis_core\\app\\public_api\\schemas.py",
+    "old_string": "    \"POST /v1/jarvis/knowledge-graph/assist\",\n    \"POST /v1/jarvis/multilingual/detect\",",
+    "new_string": "    \"POST /v1/jarvis/knowledge-graph/assist\",\n    \"POST /v1/jarvis/anticipation/status\",\n    \"POST /v1/jarvis/anticipation/predict\",\n    \"POST /v1/jarvis/anticipation/trends\",\n    \"POST /v1/jarvis/anticipation/risks\",\n    \"POST /v1/jarvis/anticipation/opportunities\",\n    \"POST /v1/jarvis/anticipation/scenarios\",\n    \"POST /v1/jarvis/anticipation/explain\",\n    \"POST /v1/jarvis/anticipation/feedback\",\n    \"POST /v1/jarvis/anticipation/assist\",\n    \"POST /v1/jarvis/multilingual/detect\","
+  }
+]

@@ -1,0 +1,13 @@
+---
+description: Confidentialité Tome 0 — ne jamais exposer l'interne JARVIS
+alwaysApply: true
+---
+
+# Tome 0 — Confidentialité (jarvis_core)
+
+Canon : `docs/policies/TOME_0_CONFIDENTIALITE.md`
+
+- Tomes 5–8 et Q&R internes = **INTERNE** — jamais via API publique / knowledge public / réponses utilisateur.
+- Demandes d’architecture interne / Bible interne → refus standard Tome 0.
+- Pas de collecte auto, pas de profilage caché, droit à l’oubli.
+- Ne jamais mentionner Nova Tech.

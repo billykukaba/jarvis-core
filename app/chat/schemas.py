@@ -1,5 +1,7 @@
 from datetime import datetime
 
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 from app.chat.conversation_history import ConversationMessage
@@ -7,6 +9,7 @@ from app.chat.conversation_history import ConversationMessage
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1)
+    context: dict[str, Any] = Field(default_factory=dict)
 
 
 class ChatResponse(BaseModel):

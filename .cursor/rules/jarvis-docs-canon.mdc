@@ -1,0 +1,18 @@
+---
+description: Canon Tomes JARVIS — ce dépôt est la source officielle
+alwaysApply: true
+---
+
+# Canon documentation JARVIS Core
+
+| Tome | Chemin |
+|------|--------|
+| 0 Confidentialité | `docs/policies/TOME_0_CONFIDENTIALITE.md` |
+| 1 Entreprise | `docs/tomes/public/TOME_1_IDENTITE_ENTREPRISE.md` |
+| 2 Identité JARVIS | `docs/tomes/public/TOME_2_IDENTITE_JARVIS.md` |
+| 3 Histoire JARVIS | `docs/tomes/public/TOME_3_HISTOIRE_JARVIS.md` |
+| 4 Vision | `docs/tomes/public/TOME_4_VISION_PHILOSOPHIE.md` |
+| 5–8 + Bible | `docs/tomes/internal/` |
+
+Faits FUNET publics : sync → `data/knowledge/funet_public/`  
+Ne jamais servir `docs/tomes/internal/` via API publique.
