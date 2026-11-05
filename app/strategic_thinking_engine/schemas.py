@@ -11,7 +11,7 @@ class StrategicThinkingRecord(BaseModel):
             "examples": [
                 {
                     "strategy_id": "strategy_001",
-                    "strategy_goal": "Launch Jarvis Core MVP to early users",
+                    "strategy_goal": "Launch OMNI Core MVP to early users",
                     "available_options": [
                         "private_beta_release",
                         "public_demo_release",
@@ -44,7 +44,7 @@ class StrategicThinkingRecord(BaseModel):
     strategy_goal: str = Field(
         min_length=1,
         description="Primary goal of the strategic thinking record",
-        examples=["Launch Jarvis Core MVP to early users"],
+        examples=["Launch OMNI Core MVP to early users"],
     )
     available_options: list[str] = Field(
         min_length=1,

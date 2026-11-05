@@ -1,6 +1,6 @@
 """FastAPI routes for the Self Improvement Engine.
 
-Continuously analyzes Jarvis performance and stores improvement opportunities
+Continuously analyzes OMNI performance and stores improvement opportunities
 for autonomous evolution.
 """
 
@@ -33,7 +33,7 @@ def parse_path_improvement_id(improvement_id: str) -> str:
     summary="Create improvement record",
     description=(
         "Create a new self improvement record for the specified user. "
-        "Continuously analyzes Jarvis performance and stores improvement "
+        "Continuously analyzes OMNI performance and stores improvement "
         "opportunities for autonomous evolution."
     ),
 )
@@ -58,7 +58,7 @@ async def create_self_improvement_record(
     summary="Get all improvement records",
     description=(
         "Return all self improvement records saved by the specified user. "
-        "Continuously analyzes Jarvis performance and stores improvement "
+        "Continuously analyzes OMNI performance and stores improvement "
         "opportunities for autonomous evolution."
     ),
 )

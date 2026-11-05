@@ -1,6 +1,6 @@
 """FastAPI routes for the AGI Orchestrator.
 
-Coordinates all Jarvis intelligence cores, agents, memory systems, reasoning
+Coordinates all OMNI intelligence cores, agents, memory systems, reasoning
 modules and autonomous engines into a unified AGI-like architecture.
 """
 
@@ -31,7 +31,7 @@ def parse_path_orchestrator_id(orchestrator_id: str) -> str:
     summary="Create AGI orchestrator record",
     description=(
         "Create a new AGI orchestrator record for the specified user. "
-        "Coordinates all Jarvis intelligence cores, agents, memory systems, "
+        "Coordinates all OMNI intelligence cores, agents, memory systems, "
         "reasoning modules and autonomous engines into a unified AGI-like "
         "architecture."
     ),
@@ -57,7 +57,7 @@ async def create_agi_orchestrator_record(
     summary="Get all AGI orchestrator records",
     description=(
         "Return all AGI orchestrator records saved by the specified user. "
-        "Coordinates all Jarvis intelligence cores, agents, memory systems, "
+        "Coordinates all OMNI intelligence cores, agents, memory systems, "
         "reasoning modules and autonomous engines into a unified AGI-like "
         "architecture."
     ),

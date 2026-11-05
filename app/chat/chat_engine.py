@@ -80,7 +80,7 @@ class ChatEngine:
 
         reply = " ".join(reply_parts)
         self._conversation_history.add_message(user_id, "user", message)
-        self._conversation_history.add_message(user_id, "jarvis", reply)
+        self._conversation_history.add_message(user_id, "omni", reply)
 
         return reply
 

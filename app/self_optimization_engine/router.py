@@ -1,6 +1,6 @@
 """FastAPI routes for the Self Optimization Engine.
 
-Tracks and manages performance optimization strategies applied to Jarvis systems
+Tracks and manages performance optimization strategies applied to OMNI systems
 and agents.
 """
 
@@ -34,7 +34,7 @@ def parse_path_optimization_id(optimization_id: str) -> str:
     description=(
         "Create a new self optimization record for the specified user. "
         "Tracks and manages performance optimization strategies applied to "
-        "Jarvis systems and agents."
+        "OMNI systems and agents."
     ),
 )
 async def create_self_optimization_record(
@@ -62,7 +62,7 @@ async def create_self_optimization_record(
     description=(
         "Return all self optimization records saved by the specified user. "
         "Tracks and manages performance optimization strategies applied to "
-        "Jarvis systems and agents."
+        "OMNI systems and agents."
     ),
 )
 async def get_self_optimization_records(

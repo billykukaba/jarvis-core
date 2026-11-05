@@ -1,7 +1,7 @@
 """FastAPI routes for the Autonomous Research Engine.
 
 Coordinates Browser Agent, News Monitoring Agent and Website Automation Agent
-to perform autonomous research missions for Jarvis.
+to perform autonomous research missions for OMNI.
 """
 
 from urllib.parse import unquote
@@ -34,7 +34,7 @@ def parse_path_research_id(research_id: str) -> str:
     description=(
         "Create a new autonomous research record for the specified user. "
         "Coordinates Browser Agent, News Monitoring Agent and Website Automation "
-        "Agent to perform autonomous research missions for Jarvis."
+        "Agent to perform autonomous research missions for OMNI."
     ),
 )
 async def create_autonomous_research_record(
@@ -59,7 +59,7 @@ async def create_autonomous_research_record(
     description=(
         "Return all autonomous research records saved by the specified user. "
         "Coordinates Browser Agent, News Monitoring Agent and Website Automation "
-        "Agent to perform autonomous research missions for Jarvis."
+        "Agent to perform autonomous research missions for OMNI."
     ),
 )
 async def get_autonomous_research_records(

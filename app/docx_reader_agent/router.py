@@ -1,7 +1,7 @@
 """FastAPI routes for the DOCX Reader Agent.
 
 Reads Microsoft Word (.docx) documents, extracts text, metadata and summaries
-for Jarvis Documentation Intelligence.
+for OMNI Documentation Intelligence.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_docx_id(docx_id: str) -> str:
     description=(
         "Create a new DOCX reader record for the specified user. "
         "Reads Microsoft Word (.docx) documents, extracts text, metadata and "
-        "summaries for Jarvis Documentation Intelligence."
+        "summaries for OMNI Documentation Intelligence."
     ),
 )
 async def create_docx_reader_record(
@@ -57,7 +57,7 @@ async def create_docx_reader_record(
     description=(
         "Return all DOCX reader records saved by the specified user. "
         "Reads Microsoft Word (.docx) documents, extracts text, metadata and "
-        "summaries for Jarvis Documentation Intelligence."
+        "summaries for OMNI Documentation Intelligence."
     ),
 )
 async def get_docx_reader_records(

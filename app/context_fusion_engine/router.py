@@ -1,7 +1,7 @@
 """FastAPI routes for the Context Fusion Engine.
 
 Fuses conversation context, memory, goals, emotions and knowledge into a unified
-understanding layer for Jarvis.
+understanding layer for OMNI.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_fusion_id(fusion_id: str) -> str:
     description=(
         "Create a new context fusion record for the specified user. "
         "Fuses conversation context, memory, goals, emotions and knowledge "
-        "into a unified understanding layer for Jarvis."
+        "into a unified understanding layer for OMNI."
     ),
 )
 async def create_context_fusion_record(
@@ -57,7 +57,7 @@ async def create_context_fusion_record(
     description=(
         "Return all context fusion records saved by the specified user. "
         "Fuses conversation context, memory, goals, emotions and knowledge "
-        "into a unified understanding layer for Jarvis."
+        "into a unified understanding layer for OMNI."
     ),
 )
 async def get_context_fusion_records(

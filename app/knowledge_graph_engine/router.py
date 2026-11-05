@@ -1,7 +1,7 @@
 """FastAPI routes for the Knowledge Graph Engine.
 
 Builds and manages connected knowledge relationships between users, projects,
-memories, goals, agents and concepts inside Jarvis.
+memories, goals, agents and concepts inside OMNI.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_graph_id(graph_id: str) -> str:
     description=(
         "Create a new knowledge graph record for the specified user. "
         "Builds and manages connected knowledge relationships between users, "
-        "projects, memories, goals, agents and concepts inside Jarvis."
+        "projects, memories, goals, agents and concepts inside OMNI."
     ),
 )
 async def create_knowledge_graph_record(
@@ -57,7 +57,7 @@ async def create_knowledge_graph_record(
     description=(
         "Return all knowledge graph records saved by the specified user. "
         "Builds and manages connected knowledge relationships between users, "
-        "projects, memories, goals, agents and concepts inside Jarvis."
+        "projects, memories, goals, agents and concepts inside OMNI."
     ),
 )
 async def get_knowledge_graph_records(

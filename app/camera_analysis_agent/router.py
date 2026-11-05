@@ -1,6 +1,6 @@
 """FastAPI routes for the Camera Analysis Agent.
 
-Analyze camera feeds, detected scenes, objects, and summaries for Jarvis visual intelligence.
+Analyze camera feeds, detected scenes, objects, and summaries for OMNI visual intelligence.
 """
 
 from urllib.parse import unquote
@@ -31,7 +31,7 @@ def parse_path_camera_id(camera_id: str) -> str:
     description=(
         "Create a new camera analysis record for the specified user. "
         "Analyze camera feeds, detected scenes, objects, and summaries "
-        "for Jarvis visual intelligence."
+        "for OMNI visual intelligence."
     ),
 )
 async def create_camera_analysis_record(
@@ -56,7 +56,7 @@ async def create_camera_analysis_record(
     description=(
         "Return all camera analysis records saved by the specified user. "
         "Analyze camera feeds, detected scenes, objects, and summaries "
-        "for Jarvis visual intelligence."
+        "for OMNI visual intelligence."
     ),
 )
 async def get_camera_analysis_records(

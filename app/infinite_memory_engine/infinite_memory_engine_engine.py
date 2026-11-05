@@ -18,7 +18,7 @@ from app.infinite_memory_engine.schemas import InfiniteMemoryRecord
 #                 "User plans to build an AI startup before attending MIT."
 #             ),
 #             "related_entities": ["MIT", "AI startup", "Billy"],
-#             "related_projects": ["jarvis_core", "mit_application"],
+#             "related_projects": ["omni_core", "mit_application"],
 #             "importance_score": 95,
 #             "retention_policy": "permanent",
 #             "retrieval_strategy": "semantic_context_match",

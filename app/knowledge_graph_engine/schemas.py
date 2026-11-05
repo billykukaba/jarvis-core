@@ -12,10 +12,10 @@ class KnowledgeGraphRecord(BaseModel):
                 {
                     "graph_id": "graph_001",
                     "source_node": "user_billy",
-                    "target_node": "project_jarvis_core",
+                    "target_node": "project_omni_core",
                     "relationship_type": "owns",
                     "relationship_description": (
-                        "User Billy owns and leads the Jarvis Core project."
+                        "User Billy owns and leads the OMNI Core project."
                     ),
                     "confidence_score": 95,
                     "importance_score": 88,
@@ -41,7 +41,7 @@ class KnowledgeGraphRecord(BaseModel):
     target_node: str = Field(
         min_length=1,
         description="Target node in the knowledge graph relationship",
-        examples=["project_jarvis_core"],
+        examples=["project_omni_core"],
     )
     relationship_type: str = Field(
         min_length=1,
@@ -51,7 +51,7 @@ class KnowledgeGraphRecord(BaseModel):
     relationship_description: str = Field(
         min_length=1,
         description="Description of the knowledge graph relationship",
-        examples=["User Billy owns and leads the Jarvis Core project."],
+        examples=["User Billy owns and leads the OMNI Core project."],
     )
     confidence_score: int = Field(
         ge=0,

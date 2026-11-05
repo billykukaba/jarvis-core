@@ -1,0 +1,1 @@
+"""OMNI Security Manager module."""

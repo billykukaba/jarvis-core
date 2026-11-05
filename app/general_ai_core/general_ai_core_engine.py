@@ -12,10 +12,10 @@ from app.general_ai_core.schemas import GeneralAICoreRecord
 #     "billy": [
 #         {
 #             "core_id": "core_001",
-#             "core_name": "Jarvis Central Intelligence",
+#             "core_name": "OMNI Central Intelligence",
 #             "core_purpose": (
 #                 "Coordinate reasoning, memory, context and autonomous "
-#                 "decision-making across Jarvis."
+#                 "decision-making across OMNI."
 #             ),
 #             "connected_engines": [
 #                 "context_fusion_engine",

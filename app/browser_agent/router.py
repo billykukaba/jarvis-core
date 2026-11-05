@@ -1,7 +1,7 @@
 """FastAPI routes for the Browser Agent.
 
 Manages browser sessions, visited websites, searches and browsing history
-for Jarvis Internet Intelligence.
+for OMNI Internet Intelligence.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_browser_session_id(browser_session_id: str) -> str:
     description=(
         "Create a new browser session record for the specified user. "
         "Manages browser sessions, visited websites, searches and browsing "
-        "history for Jarvis Internet Intelligence."
+        "history for OMNI Internet Intelligence."
     ),
 )
 async def create_browser_session(
@@ -60,7 +60,7 @@ async def create_browser_session(
     description=(
         "Return all browser session records saved by the specified user. "
         "Manages browser sessions, visited websites, searches and browsing "
-        "history for Jarvis Internet Intelligence."
+        "history for OMNI Internet Intelligence."
     ),
 )
 async def get_browser_sessions(

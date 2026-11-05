@@ -1,6 +1,6 @@
 """FastAPI routes for the Object Detection Agent.
 
-Detects and manages objects identified by Jarvis Vision System.
+Detects and manages objects identified by OMNI Vision System.
 """
 
 from urllib.parse import unquote
@@ -30,7 +30,7 @@ def parse_path_object_id(object_id: str) -> str:
     summary="Create object detection record",
     description=(
         "Create a new object detection record for the specified user. "
-        "Detects and manages objects identified by Jarvis Vision System."
+        "Detects and manages objects identified by OMNI Vision System."
     ),
 )
 async def create_object_detection_record(
@@ -54,7 +54,7 @@ async def create_object_detection_record(
     summary="Get all object detection records",
     description=(
         "Return all object detection records saved by the specified user. "
-        "Detects and manages objects identified by Jarvis Vision System."
+        "Detects and manages objects identified by OMNI Vision System."
     ),
 )
 async def get_object_detection_records(

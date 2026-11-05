@@ -12,7 +12,7 @@ from app.strategic_thinking_engine.schemas import StrategicThinkingRecord
 #     "billy": [
 #         {
 #             "strategy_id": "strategy_001",
-#             "strategy_goal": "Launch Jarvis Core MVP to early users",
+#             "strategy_goal": "Launch OMNI Core MVP to early users",
 #             "available_options": [
 #                 "private_beta_release",
 #                 "public_demo_release",

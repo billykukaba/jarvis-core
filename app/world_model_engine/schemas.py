@@ -11,10 +11,10 @@ class WorldModelRecord(BaseModel):
             "examples": [
                 {
                     "world_model_id": "world_model_001",
-                    "environment_name": "Jarvis Development Workspace",
+                    "environment_name": "OMNI Development Workspace",
                     "known_entities": [
                         "user_billy",
-                        "project_jarvis_core",
+                        "project_omni_core",
                         "system_intelligence_hub",
                     ],
                     "known_locations": [
@@ -27,7 +27,7 @@ class WorldModelRecord(BaseModel):
                         "server_running_locally",
                     ],
                     "world_summary": (
-                        "Billy is developing Jarvis Core locally with multiple "
+                        "Billy is developing OMNI Core locally with multiple "
                         "intelligence engines connected and the API server running."
                     ),
                     "confidence_score": 87,
@@ -48,7 +48,7 @@ class WorldModelRecord(BaseModel):
     environment_name: str = Field(
         min_length=1,
         description="Name of the environment represented by the world model",
-        examples=["Jarvis Development Workspace"],
+        examples=["OMNI Development Workspace"],
     )
     known_entities: list[str] = Field(
         min_length=1,
@@ -56,7 +56,7 @@ class WorldModelRecord(BaseModel):
         examples=[
             [
                 "user_billy",
-                "project_jarvis_core",
+                "project_omni_core",
                 "system_intelligence_hub",
             ]
         ],
@@ -86,7 +86,7 @@ class WorldModelRecord(BaseModel):
         min_length=1,
         description="Summary of the current world model state",
         examples=[
-            "Billy is developing Jarvis Core locally with multiple "
+            "Billy is developing OMNI Core locally with multiple "
             "intelligence engines connected and the API server running."
         ],
     )

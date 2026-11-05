@@ -13,7 +13,7 @@ from app.relationship_engine.schemas import RelationshipRecord
 #         {
 #             "relationship_id": "rel_001",
 #             "source_entity": "user_billy",
-#             "target_entity": "project_jarvis_core",
+#             "target_entity": "project_omni_core",
 #             "relationship_type": "owner",
 #             "relationship_strength": 95,
 #             "relationship_context": "Primary owner and lead developer of the project.",

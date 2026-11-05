@@ -1,6 +1,6 @@
 """FastAPI routes for the Self Correction Engine.
 
-Tracks and manages Jarvis self-corrections after reasoning errors, failed actions,
+Tracks and manages OMNI self-corrections after reasoning errors, failed actions,
 inaccurate outputs or system mistakes.
 """
 
@@ -33,7 +33,7 @@ def parse_path_correction_id(correction_id: str) -> str:
     summary="Create correction record",
     description=(
         "Create a new self correction record for the specified user. "
-        "Tracks and manages Jarvis self-corrections after reasoning errors, "
+        "Tracks and manages OMNI self-corrections after reasoning errors, "
         "failed actions, inaccurate outputs or system mistakes."
     ),
 )
@@ -58,7 +58,7 @@ async def create_self_correction_record(
     summary="Get all correction records",
     description=(
         "Return all self correction records saved by the specified user. "
-        "Tracks and manages Jarvis self-corrections after reasoning errors, "
+        "Tracks and manages OMNI self-corrections after reasoning errors, "
         "failed actions, inaccurate outputs or system mistakes."
     ),
 )

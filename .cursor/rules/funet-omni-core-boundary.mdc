@@ -1,0 +1,37 @@
+---
+description: Séparation absolue FUNET (UI) vs OMNI CORE (intelligence)
+alwaysApply: true
+---
+
+# Règle absolue — FUNET / OMNI CORE
+
+Deux projets. Avant chaque fichier / modification : décider le propriétaire.
+
+## OMNI CORE = cerveau
+
+NLU, intents, contexte, raisonnement, planning, décision, agents,
+orchestration, mémoire, conversation intelligence, résumé, traduction
+intelligente, automation, permissions intelligentes, Fusion Intelligence,
+orchestration STT/TTS/wake word / Live — tout ce qui COMPREND, RAISONNE,
+PLANIFIE, MÉMORISE, INTERPRÈTE ou AUTOMATISE.
+
+Interdit ici : widgets Flutter, pages, navigation FUNET, layout,
+responsive, boutons/animations UI. Renvoyer données / intentions / résultats.
+
+## FUNET = corps / interface
+
+Pages, widgets, navigation, thèmes, affichage, états UI, interactions.
+FUNET peut avoir adapter / bridge / client / contrat — pas un second cerveau.
+
+## Décision rapide
+
+Intelligence → **OMNI Core** (dépôt technique `omni-core`) d’abord.
+UI / rendu / interaction → **FUNET**.
+Mixte → contrat clair ; ne pas inventer une API parallèle si un contrat existe.
+
+Inspecter les DEUX repos avant de créer. Pas de doublon.
+
+## Rapport (nouvelles capacités)
+
+Propriétaire (FUNET / OMNI CORE / CONTRAT), pourquoi, chemin,
+responsabilité, dépendances.

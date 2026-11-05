@@ -1,30 +1,34 @@
 from app.achievements.achievement_service_engine import AchievementServiceEngine
 from app.agi_orchestrator.agi_orchestrator_engine import AGIOrchestratorEngine
-from app.jarvis_agi_core.jarvis_agi_core_engine import JarvisAGICoreEngine
-from app.jarvis_final_system_completion.jarvis_final_system_completion_engine import (
-    JarvisFinalSystemCompletionEngine,
+from app.omni_agi_core.omni_agi_core_engine import OmniAGICoreEngine
+from app.omni_final_system_completion.omni_final_system_completion_engine import (
+    OmniFinalSystemCompletionEngine,
 )
-from app.jarvis_core_final_integration.jarvis_core_final_integration_engine import (
-    JarvisCoreFinalIntegrationEngine,
+from app.omni_core_final_integration.omni_core_final_integration_engine import (
+    OmniCoreFinalIntegrationEngine,
 )
-from app.jarvis_backup_recovery_manager.jarvis_backup_recovery_manager_engine import (
-    JarvisBackupRecoveryManagerEngine,
+from app.omni_backup_recovery_manager.omni_backup_recovery_manager_engine import (
+    OmniBackupRecoveryManagerEngine,
 )
-from app.jarvis_security_manager.jarvis_security_manager_engine import (
-    JarvisSecurityManagerEngine,
+from app.omni_security_manager.omni_security_manager_engine import (
+    OmniSecurityManagerEngine,
 )
-from app.jarvis_deployment_manager.jarvis_deployment_manager_engine import (
-    JarvisDeploymentManagerEngine,
+from app.omni_deployment_manager.omni_deployment_manager_engine import (
+    OmniDeploymentManagerEngine,
 )
-from app.jarvis_runtime_manager.jarvis_runtime_manager_engine import (
-    JarvisRuntimeManagerEngine,
+from app.omni_runtime_manager.omni_runtime_manager_engine import (
+    OmniRuntimeManagerEngine,
 )
-from app.jarvis_autonomous_core.jarvis_autonomous_core_engine import (
-    JarvisAutonomousCoreEngine,
+from app.omni_autonomous_core.omni_autonomous_core_engine import (
+    OmniAutonomousCoreEngine,
 )
 from app.autonomous_action_engine.autonomous_action_engine_engine import (
     AutonomousActionEngine,
 )
+from app.fusion_action.fusion_action_engine import FusionActionEngine
+from app.chat_action.chat_action_engine import ChatActionEngine
+from app.discover_action.discover_action_engine import DiscoverActionEngine
+from app.content_preview import ContentPreviewEngine
 from app.autonomous_research_engine.autonomous_research_engine_engine import (
     AutonomousResearchEngine,
 )
@@ -97,17 +101,17 @@ from app.intelligence_quotient_tracker.intelligence_quotient_tracker_engine impo
     IntelligenceQuotientTrackerEngine,
 )
 from app.journals.journal_service_engine import JournalServiceEngine
-from app.jarvis_unified_memory.jarvis_unified_memory_engine import (
-    JarvisUnifiedMemoryEngine,
+from app.omni_unified_memory.omni_unified_memory_engine import (
+    OmniUnifiedMemoryEngine,
 )
-from app.jarvis_unified_agent_network.jarvis_unified_agent_network_engine import (
-    JarvisUnifiedAgentNetworkEngine,
+from app.omni_unified_agent_network.omni_unified_agent_network_engine import (
+    OmniUnifiedAgentNetworkEngine,
 )
-from app.jarvis_unified_voice_system.jarvis_unified_voice_system_engine import (
-    JarvisUnifiedVoiceSystemEngine,
+from app.omni_unified_voice_system.omni_unified_voice_system_engine import (
+    OmniUnifiedVoiceSystemEngine,
 )
-from app.jarvis_unified_vision_system.jarvis_unified_vision_system_engine import (
-    JarvisUnifiedVisionSystemEngine,
+from app.omni_unified_vision_system.omni_unified_vision_system_engine import (
+    OmniUnifiedVisionSystemEngine,
 )
 from app.knowledge.knowledge_engine import KnowledgeEngine
 from app.knowledge_gap_detector.knowledge_gap_detector_engine import (
@@ -223,26 +227,27 @@ from app.workflow_engine.workflow_engine import WorkflowEngine
 presence_engine = PresenceEngine()
 achievement_service_engine = AchievementServiceEngine()
 agi_orchestrator = AGIOrchestratorEngine()
-jarvis_agi_core = JarvisAGICoreEngine()
-jarvis_core_final_integration = JarvisCoreFinalIntegrationEngine()
-jarvis_final_system_completion = JarvisFinalSystemCompletionEngine()
-jarvis_deployment_manager = JarvisDeploymentManagerEngine()
-jarvis_security_manager = JarvisSecurityManagerEngine()
-jarvis_backup_recovery_manager = JarvisBackupRecoveryManagerEngine()
-jarvis_runtime_manager = JarvisRuntimeManagerEngine()
-jarvis_autonomous_core = JarvisAutonomousCoreEngine()
+omni_agi_core = OmniAGICoreEngine()
+omni_core_final_integration = OmniCoreFinalIntegrationEngine()
+omni_final_system_completion = OmniFinalSystemCompletionEngine()
+omni_deployment_manager = OmniDeploymentManagerEngine()
+omni_security_manager = OmniSecurityManagerEngine()
+omni_backup_recovery_manager = OmniBackupRecoveryManagerEngine()
+omni_runtime_manager = OmniRuntimeManagerEngine()
+omni_autonomous_core = OmniAutonomousCoreEngine()
 activity_recognition_agent_engine = ActivityRecognitionAgentEngine()
 autonomous_action_engine = AutonomousActionEngine()
+# fusion_action_engine wired after memory_engine + conversation_intelligence_engine
 autonomous_research_engine = AutonomousResearchEngine()
 avatar_animation_service_engine = AvatarAnimationServiceEngine()
 award_service_engine = AwardServiceEngine()
 habit_engine = HabitEngine()
 habit_service_engine = HabitServiceEngine()
 journal_service_engine = JournalServiceEngine()
-jarvis_unified_memory = JarvisUnifiedMemoryEngine()
-jarvis_unified_agent_network = JarvisUnifiedAgentNetworkEngine()
-jarvis_unified_voice_system = JarvisUnifiedVoiceSystemEngine()
-jarvis_unified_vision_system = JarvisUnifiedVisionSystemEngine()
+omni_unified_memory = OmniUnifiedMemoryEngine()
+omni_unified_agent_network = OmniUnifiedAgentNetworkEngine()
+omni_unified_voice_system = OmniUnifiedVoiceSystemEngine()
+omni_unified_vision_system = OmniUnifiedVisionSystemEngine()
 memory_engine = MemoryEngine()
 membership_service_engine = MembershipServiceEngine()
 multi_agent_coordinator_engine = MultiAgentCoordinatorEngine()
@@ -275,8 +280,26 @@ certification_service_engine = CertificationServiceEngine()
 conference_service_engine = ConferenceServiceEngine()
 conversation_manager_engine = ConversationManagerEngine()
 conversation_intelligence_engine = ConversationIntelligenceEngine()
+scheduler_engine = SchedulerEngine()
+fusion_action_engine = FusionActionEngine(
+    autonomous_action_engine=autonomous_action_engine,
+    memory_engine=memory_engine,
+    conversation_intelligence_engine=conversation_intelligence_engine,
+    scheduler_engine=scheduler_engine,
+    context_engine=context_engine,
+)
+content_preview_engine = ContentPreviewEngine()
 cognitive_growth_tracker_engine = CognitiveGrowthTrackerEngine()
 contact_engine = ContactEngine()
+chat_action_engine = ChatActionEngine(
+    memory_engine=memory_engine,
+    conversation_intelligence_engine=conversation_intelligence_engine,
+    context_engine=context_engine,
+    contact_engine=contact_engine,
+    notification_engine=notification_engine,
+    scheduler_engine=scheduler_engine,
+)
+# discover_action_engine wired after content_preview_engine + recommendation_engine
 course_service_engine = CourseServiceEngine()
 education_service_engine = EducationServiceEngine()
 emotion_service_engine = EmotionServiceEngine()
@@ -310,6 +333,13 @@ project_service_engine = ProjectServiceEngine()
 project_manager_agent_engine = ProjectManagerAgentEngine()
 publication_service_engine = PublicationServiceEngine()
 recommendation_engine = RecommendationEngine()
+discover_action_engine = DiscoverActionEngine(
+    memory_engine=memory_engine,
+    context_engine=context_engine,
+    content_preview_engine=content_preview_engine,
+    recommendation_engine=recommendation_engine,
+    scheduler_engine=scheduler_engine,
+)
 reference_service_engine = ReferenceServiceEngine()
 research_service_engine = ResearchServiceEngine()
 research_agent_engine = ResearchAgentEngine()
@@ -320,7 +350,7 @@ self_correction_engine = SelfCorrectionEngine()
 self_monitoring_engine = SelfMonitoringEngine()
 camera_analysis_agent_engine = CameraAnalysisAgentEngine()
 scene_understanding_agent_engine = SceneUnderstandingAgentEngine()
-scheduler_engine = SchedulerEngine()
+# scheduler_engine created earlier (wired into fusion_action_engine)
 screen_analysis_agent_engine = ScreenAnalysisAgentEngine()
 skill_service_engine = SkillServiceEngine()
 speech_to_text_agent_engine = SpeechToTextAgentEngine()
@@ -394,4 +424,14 @@ brain_engine = BrainEngine(
     planning_engine=planning_engine,
     decision_engine=decision_engine,
     websearch_engine=websearch_engine,
+)
+
+from app.cognitive_super_core.memory_hub import connect_registered_memory
+
+connect_registered_memory(
+    memory_engine,
+    habit_engine=habit_engine,
+    long_term_memory=long_term_memory_engine,
+    conversation_history=conversation_history,
+    personality_engine=personality_engine,
 )

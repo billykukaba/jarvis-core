@@ -17,7 +17,7 @@ class InfiniteMemoryRecord(BaseModel):
                         "User plans to build an AI startup before attending MIT."
                     ),
                     "related_entities": ["MIT", "AI startup", "Billy"],
-                    "related_projects": ["jarvis_core", "mit_application"],
+                    "related_projects": ["omni_core", "mit_application"],
                     "importance_score": 95,
                     "retention_policy": "permanent",
                     "retrieval_strategy": "semantic_context_match",
@@ -60,7 +60,7 @@ class InfiniteMemoryRecord(BaseModel):
     related_projects: list[str] = Field(
         min_length=1,
         description="Projects related to this memory",
-        examples=[["jarvis_core", "mit_application"]],
+        examples=[["omni_core", "mit_application"]],
     )
     importance_score: int = Field(
         ge=0,

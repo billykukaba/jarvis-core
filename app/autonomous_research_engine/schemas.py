@@ -57,7 +57,7 @@ class AutonomousResearchRecord(BaseModel):
     )
     used_agents: list[str] = Field(
         min_length=1,
-        description="Jarvis agents used during the research mission",
+        description="OMNI agents used during the research mission",
         examples=[
             [
                 "browser_agent",

@@ -1,7 +1,7 @@
 """FastAPI routes for the Infinite Memory Engine.
 
 Stores and manages long-term persistent memories, important facts, user history,
-projects, goals, entities and retrieval strategies so Jarvis can remember
+projects, goals, entities and retrieval strategies so OMNI can remember
 critical information permanently.
 """
 
@@ -35,7 +35,7 @@ def parse_path_infinite_memory_id(infinite_memory_id: str) -> str:
     description=(
         "Create a new infinite memory record for the specified user. "
         "Stores and manages long-term persistent memories, important facts, user "
-        "history, projects, goals, entities and retrieval strategies so Jarvis "
+        "history, projects, goals, entities and retrieval strategies so OMNI "
         "can remember critical information permanently."
     ),
 )
@@ -64,7 +64,7 @@ async def create_infinite_memory_record(
     description=(
         "Return all infinite memory records saved by the specified user. "
         "Stores and manages long-term persistent memories, important facts, user "
-        "history, projects, goals, entities and retrieval strategies so Jarvis "
+        "history, projects, goals, entities and retrieval strategies so OMNI "
         "can remember critical information permanently."
     ),
 )

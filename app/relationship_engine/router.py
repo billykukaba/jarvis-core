@@ -1,7 +1,7 @@
 """FastAPI routes for the Relationship Engine.
 
 Manages relationships between users, goals, projects, memories, agents and knowledge
-entities inside Jarvis.
+entities inside OMNI.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_relationship_id(relationship_id: str) -> str:
     description=(
         "Create a new relationship record for the specified user. "
         "Manages relationships between users, goals, projects, memories, agents "
-        "and knowledge entities inside Jarvis."
+        "and knowledge entities inside OMNI."
     ),
 )
 async def create_relationship_record(
@@ -57,7 +57,7 @@ async def create_relationship_record(
     description=(
         "Return all relationship records saved by the specified user. "
         "Manages relationships between users, goals, projects, memories, agents "
-        "and knowledge entities inside Jarvis."
+        "and knowledge entities inside OMNI."
     ),
 )
 async def get_relationship_records(

@@ -1,7 +1,7 @@
 """FastAPI routes for the Website Automation Agent.
 
 Automates interactions with websites including navigation, form filling, clicking,
-data extraction and workflow execution for Jarvis Internet Intelligence.
+data extraction and workflow execution for OMNI Internet Intelligence.
 """
 
 from urllib.parse import unquote
@@ -34,7 +34,7 @@ def parse_path_automation_id(automation_id: str) -> str:
     description=(
         "Create a new website automation record for the specified user. "
         "Automates interactions with websites including navigation, form filling, "
-        "clicking, data extraction and workflow execution for Jarvis Internet "
+        "clicking, data extraction and workflow execution for OMNI Internet "
         "Intelligence."
     ),
 )
@@ -63,7 +63,7 @@ async def create_website_automation(
     description=(
         "Return all website automation records saved by the specified user. "
         "Automates interactions with websites including navigation, form filling, "
-        "clicking, data extraction and workflow execution for Jarvis Internet "
+        "clicking, data extraction and workflow execution for OMNI Internet "
         "Intelligence."
     ),
 )

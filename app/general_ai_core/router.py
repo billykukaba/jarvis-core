@@ -1,7 +1,7 @@
 """FastAPI routes for the General AI Core.
 
 Central intelligence layer that coordinates reasoning, memory, context, agents,
-goals and autonomous decision-making inside Jarvis.
+goals and autonomous decision-making inside OMNI.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_core_id(core_id: str) -> str:
     description=(
         "Create a new general AI core record for the specified user. "
         "Central intelligence layer that coordinates reasoning, memory, context, "
-        "agents, goals and autonomous decision-making inside Jarvis."
+        "agents, goals and autonomous decision-making inside OMNI."
     ),
 )
 async def create_general_ai_core_record(
@@ -57,7 +57,7 @@ async def create_general_ai_core_record(
     description=(
         "Return all general AI core records saved by the specified user. "
         "Central intelligence layer that coordinates reasoning, memory, context, "
-        "agents, goals and autonomous decision-making inside Jarvis."
+        "agents, goals and autonomous decision-making inside OMNI."
     ),
 )
 async def get_general_ai_core_records(

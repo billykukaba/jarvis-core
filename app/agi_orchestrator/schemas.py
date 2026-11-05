@@ -11,7 +11,7 @@ class AGIOrchestratorRecord(BaseModel):
             "examples": [
                 {
                     "orchestrator_id": "orchestrator_001",
-                    "orchestrator_name": "Jarvis Unified AGI Orchestrator",
+                    "orchestrator_name": "OMNI Unified AGI Orchestrator",
                     "connected_cores": [
                         "general_ai_core",
                         "system_intelligence_hub",
@@ -46,7 +46,7 @@ class AGIOrchestratorRecord(BaseModel):
     orchestrator_name: str = Field(
         min_length=1,
         description="Name of the AGI orchestrator",
-        examples=["Jarvis Unified AGI Orchestrator"],
+        examples=["OMNI Unified AGI Orchestrator"],
     )
     connected_cores: list[str] = Field(
         min_length=1,

@@ -11,7 +11,7 @@ class SystemIntelligenceHubRecord(BaseModel):
             "examples": [
                 {
                     "hub_id": "hub_001",
-                    "hub_name": "Jarvis Intelligence Coordination Hub",
+                    "hub_name": "OMNI Intelligence Coordination Hub",
                     "connected_systems": [
                         "general_ai_core",
                         "knowledge_graph_engine",
@@ -40,7 +40,7 @@ class SystemIntelligenceHubRecord(BaseModel):
     hub_name: str = Field(
         min_length=1,
         description="Name of the system intelligence hub",
-        examples=["Jarvis Intelligence Coordination Hub"],
+        examples=["OMNI Intelligence Coordination Hub"],
     )
     connected_systems: list[str] = Field(
         min_length=1,

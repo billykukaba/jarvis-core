@@ -1,6 +1,6 @@
 """FastAPI routes for the World Model Engine.
 
-Builds and manages Jarvis understanding of environments, entities, locations,
+Builds and manages OMNI understanding of environments, entities, locations,
 situations and real-world context.
 """
 
@@ -31,7 +31,7 @@ def parse_path_world_model_id(world_model_id: str) -> str:
     summary="Create world model record",
     description=(
         "Create a new world model record for the specified user. "
-        "Builds and manages Jarvis understanding of environments, entities, "
+        "Builds and manages OMNI understanding of environments, entities, "
         "locations, situations and real-world context."
     ),
 )
@@ -56,7 +56,7 @@ async def create_world_model_record(
     summary="Get all world model records",
     description=(
         "Return all world model records saved by the specified user. "
-        "Builds and manages Jarvis understanding of environments, entities, "
+        "Builds and manages OMNI understanding of environments, entities, "
         "locations, situations and real-world context."
     ),
 )

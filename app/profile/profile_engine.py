@@ -113,7 +113,7 @@ class ProfileEngine:
             topics=("project", "projects", "app"),
         )
         values.extend(goal.title for goal in goals)
-        values.extend(cls._extract_keywords(messages, {"jarvis"}))
+        values.extend(cls._extract_keywords(messages, {"omni", "omni"}))
         return cls._unique(values)
 
     @staticmethod

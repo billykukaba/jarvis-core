@@ -12,7 +12,7 @@ from app.agi_orchestrator.schemas import AGIOrchestratorRecord
 #     "billy": [
 #         {
 #             "orchestrator_id": "orchestrator_001",
-#             "orchestrator_name": "Jarvis Unified AGI Orchestrator",
+#             "orchestrator_name": "OMNI Unified AGI Orchestrator",
 #             "connected_cores": [
 #                 "general_ai_core",
 #                 "system_intelligence_hub",

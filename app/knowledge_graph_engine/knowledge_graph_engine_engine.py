@@ -13,10 +13,10 @@ from app.knowledge_graph_engine.schemas import KnowledgeGraphRecord
 #         {
 #             "graph_id": "graph_001",
 #             "source_node": "user_billy",
-#             "target_node": "project_jarvis_core",
+#             "target_node": "project_omni_core",
 #             "relationship_type": "owns",
 #             "relationship_description": (
-#                 "User Billy owns and leads the Jarvis Core project."
+#                 "User Billy owns and leads the OMNI Core project."
 #             ),
 #             "confidence_score": 95,
 #             "importance_score": 88,

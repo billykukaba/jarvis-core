@@ -12,7 +12,7 @@ from app.system_intelligence_hub.schemas import SystemIntelligenceHubRecord
 #     "billy": [
 #         {
 #             "hub_id": "hub_001",
-#             "hub_name": "Jarvis Intelligence Coordination Hub",
+#             "hub_name": "OMNI Intelligence Coordination Hub",
 #             "connected_systems": [
 #                 "general_ai_core",
 #                 "knowledge_graph_engine",

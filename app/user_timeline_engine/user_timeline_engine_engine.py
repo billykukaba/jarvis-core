@@ -12,11 +12,11 @@ from app.user_timeline_engine.schemas import UserTimelineRecord
 #     "billy": [
 #         {
 #             "timeline_id": "timeline_001",
-#             "event_title": "Jarvis Core MVP Completed",
-#             "event_description": "Completed the first MVP release of Jarvis Core.",
+#             "event_title": "OMNI Core MVP Completed",
+#             "event_description": "Completed the first MVP release of OMNI Core.",
 #             "event_category": "project_milestone",
 #             "event_date": "2026-06-05",
-#             "related_project": "jarvis_core",
+#             "related_project": "omni_core",
 #             "importance_score": 92,
 #             "status": "completed",
 #             "progress_percentage": 100,

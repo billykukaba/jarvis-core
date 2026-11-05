@@ -1,6 +1,6 @@
 """FastAPI routes for the Self Monitoring Engine.
 
-Monitors Jarvis internal components, health status, issues, risks and recommended actions.
+Monitors OMNI internal components, health status, issues, risks and recommended actions.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_monitoring_id(monitoring_id: str) -> str:
     summary="Create monitoring record",
     description=(
         "Create a new self monitoring record for the specified user. "
-        "Monitors Jarvis internal components, health status, issues, risks "
+        "Monitors OMNI internal components, health status, issues, risks "
         "and recommended actions."
     ),
 )
@@ -57,7 +57,7 @@ async def create_self_monitoring_record(
     summary="Get all monitoring records",
     description=(
         "Return all self monitoring records saved by the specified user. "
-        "Monitors Jarvis internal components, health status, issues, risks "
+        "Monitors OMNI internal components, health status, issues, risks "
         "and recommended actions."
     ),
 )

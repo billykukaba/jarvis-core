@@ -11,11 +11,11 @@ class UserTimelineRecord(BaseModel):
             "examples": [
                 {
                     "timeline_id": "timeline_001",
-                    "event_title": "Jarvis Core MVP Completed",
-                    "event_description": "Completed the first MVP release of Jarvis Core.",
+                    "event_title": "OMNI Core MVP Completed",
+                    "event_description": "Completed the first MVP release of OMNI Core.",
                     "event_category": "project_milestone",
                     "event_date": "2026-06-05",
-                    "related_project": "jarvis_core",
+                    "related_project": "omni_core",
                     "importance_score": 92,
                     "status": "completed",
                     "progress_percentage": 100,
@@ -34,12 +34,12 @@ class UserTimelineRecord(BaseModel):
     event_title: str = Field(
         min_length=1,
         description="Title of the timeline event",
-        examples=["Jarvis Core MVP Completed"],
+        examples=["OMNI Core MVP Completed"],
     )
     event_description: str = Field(
         min_length=1,
         description="Description of the timeline event",
-        examples=["Completed the first MVP release of Jarvis Core."],
+        examples=["Completed the first MVP release of OMNI Core."],
     )
     event_category: str = Field(
         min_length=1,
@@ -54,7 +54,7 @@ class UserTimelineRecord(BaseModel):
     related_project: str = Field(
         min_length=1,
         description="Project related to the timeline event",
-        examples=["jarvis_core"],
+        examples=["omni_core"],
     )
     importance_score: int = Field(
         ge=0,

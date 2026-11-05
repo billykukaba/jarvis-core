@@ -33,7 +33,7 @@ class SelfMonitoringRecord(BaseModel):
     )
     system_component: str = Field(
         min_length=1,
-        description="Jarvis system component being monitored",
+        description="OMNI system component being monitored",
         examples=["memory_service"],
     )
     health_status: str = Field(

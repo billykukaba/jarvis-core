@@ -1,6 +1,6 @@
 """FastAPI routes for the System Intelligence Hub.
 
-Central coordination hub that connects all Jarvis intelligence systems, agents,
+Central coordination hub that connects all OMNI intelligence systems, agents,
 memory engines and autonomous modules.
 """
 
@@ -31,7 +31,7 @@ def parse_path_hub_id(hub_id: str) -> str:
     summary="Create system intelligence hub record",
     description=(
         "Create a new system intelligence hub record for the specified user. "
-        "Central coordination hub that connects all Jarvis intelligence systems, "
+        "Central coordination hub that connects all OMNI intelligence systems, "
         "agents, memory engines and autonomous modules."
     ),
 )
@@ -56,7 +56,7 @@ async def create_system_intelligence_hub_record(
     summary="Get all system intelligence hub records",
     description=(
         "Return all system intelligence hub records saved by the specified user. "
-        "Central coordination hub that connects all Jarvis intelligence systems, "
+        "Central coordination hub that connects all OMNI intelligence systems, "
         "agents, memory engines and autonomous modules."
     ),
 )

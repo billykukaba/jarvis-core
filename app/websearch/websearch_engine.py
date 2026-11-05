@@ -32,7 +32,7 @@ class WebSearchEngine:
             url=target_url,
             headers={
                 "Accept": "application/json",
-                "User-Agent": "JARVIS_CORE/0.1",
+                "User-Agent": "OMNI_CORE/0.1",
             },
         )
 

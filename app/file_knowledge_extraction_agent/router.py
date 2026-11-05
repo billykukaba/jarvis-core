@@ -1,7 +1,7 @@
 """FastAPI routes for the File Knowledge Extraction Agent.
 
 Extracts structured knowledge, concepts, entities and summaries from documents
-for Jarvis Knowledge System.
+for OMNI Knowledge System.
 """
 
 from urllib.parse import unquote
@@ -36,7 +36,7 @@ def parse_path_knowledge_id(knowledge_id: str) -> str:
     description=(
         "Create a new knowledge extraction record for the specified user. "
         "Extracts structured knowledge, concepts, entities and summaries from "
-        "documents for Jarvis Knowledge System."
+        "documents for OMNI Knowledge System."
     ),
 )
 async def create_file_knowledge_extraction_record(
@@ -64,7 +64,7 @@ async def create_file_knowledge_extraction_record(
     description=(
         "Return all knowledge extraction records saved by the specified user. "
         "Extracts structured knowledge, concepts, entities and summaries from "
-        "documents for Jarvis Knowledge System."
+        "documents for OMNI Knowledge System."
     ),
 )
 async def get_file_knowledge_extraction_records(

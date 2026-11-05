@@ -1,7 +1,7 @@
 """FastAPI routes for the Spreadsheet Reader Agent.
 
 Reads Excel spreadsheets, extracts worksheets, tables and structured data
-for Jarvis Documentation Intelligence.
+for OMNI Documentation Intelligence.
 """
 
 from urllib.parse import unquote
@@ -34,7 +34,7 @@ def parse_path_spreadsheet_id(spreadsheet_id: str) -> str:
     description=(
         "Create a new spreadsheet reader record for the specified user. "
         "Reads Excel spreadsheets, extracts worksheets, tables and structured "
-        "data for Jarvis Documentation Intelligence."
+        "data for OMNI Documentation Intelligence."
     ),
 )
 async def create_spreadsheet_reader_record(
@@ -62,7 +62,7 @@ async def create_spreadsheet_reader_record(
     description=(
         "Return all spreadsheet reader records saved by the specified user. "
         "Reads Excel spreadsheets, extracts worksheets, tables and structured "
-        "data for Jarvis Documentation Intelligence."
+        "data for OMNI Documentation Intelligence."
     ),
 )
 async def get_spreadsheet_reader_records(

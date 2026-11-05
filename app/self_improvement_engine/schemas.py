@@ -34,7 +34,7 @@ class SelfImprovementRecord(BaseModel):
     )
     system_component: str = Field(
         min_length=1,
-        description="Jarvis system component targeted for improvement",
+        description="OMNI system component targeted for improvement",
         examples=["response_generator"],
     )
     identified_problem: str = Field(

@@ -1,6 +1,6 @@
 """FastAPI routes for the Meta Learning Engine.
 
-Analyzes how Jarvis learns, improves learning strategies and optimizes future
+Analyzes how OMNI learns, improves learning strategies and optimizes future
 adaptation.
 """
 
@@ -33,7 +33,7 @@ def parse_path_meta_learning_id(meta_learning_id: str) -> str:
     summary="Create meta learning record",
     description=(
         "Create a new meta learning record for the specified user. "
-        "Analyzes how Jarvis learns, improves learning strategies and optimizes "
+        "Analyzes how OMNI learns, improves learning strategies and optimizes "
         "future adaptation."
     ),
 )
@@ -58,7 +58,7 @@ async def create_meta_learning_record(
     summary="Get all meta learning records",
     description=(
         "Return all meta learning records saved by the specified user. "
-        "Analyzes how Jarvis learns, improves learning strategies and optimizes "
+        "Analyzes how OMNI learns, improves learning strategies and optimizes "
         "future adaptation."
     ),
 )

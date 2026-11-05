@@ -34,7 +34,7 @@ class SelfOptimizationRecord(BaseModel):
     )
     target_component: str = Field(
         min_length=1,
-        description="Jarvis component targeted for optimization",
+        description="OMNI component targeted for optimization",
         examples=["memory_service"],
     )
     optimization_type: str = Field(

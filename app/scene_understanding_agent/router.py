@@ -1,6 +1,6 @@
 """FastAPI routes for the Scene Understanding Agent.
 
-Understands complete scenes and environments for Jarvis Vision Intelligence.
+Understands complete scenes and environments for OMNI Vision Intelligence.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_scene_id(scene_id: str) -> str:
     summary="Create scene understanding record",
     description=(
         "Create a new scene understanding record for the specified user. "
-        "Understands complete scenes and environments for Jarvis Vision Intelligence."
+        "Understands complete scenes and environments for OMNI Vision Intelligence."
     ),
 )
 async def create_scene_understanding_record(
@@ -56,7 +56,7 @@ async def create_scene_understanding_record(
     summary="Get all scene understanding records",
     description=(
         "Return all scene understanding records saved by the specified user. "
-        "Understands complete scenes and environments for Jarvis Vision Intelligence."
+        "Understands complete scenes and environments for OMNI Vision Intelligence."
     ),
 )
 async def get_scene_understanding_records(

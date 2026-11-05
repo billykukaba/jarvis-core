@@ -1,7 +1,7 @@
 """FastAPI routes for the Strategic Thinking Engine.
 
 Supports long-term reasoning, strategy selection, risk analysis and expected
-outcome planning for Jarvis.
+outcome planning for OMNI.
 """
 
 from urllib.parse import unquote
@@ -34,7 +34,7 @@ def parse_path_strategy_id(strategy_id: str) -> str:
     description=(
         "Create a new strategic thinking record for the specified user. "
         "Supports long-term reasoning, strategy selection, risk analysis and "
-        "expected outcome planning for Jarvis."
+        "expected outcome planning for OMNI."
     ),
 )
 async def create_strategic_thinking_record(
@@ -59,7 +59,7 @@ async def create_strategic_thinking_record(
     description=(
         "Return all strategic thinking records saved by the specified user. "
         "Supports long-term reasoning, strategy selection, risk analysis and "
-        "expected outcome planning for Jarvis."
+        "expected outcome planning for OMNI."
     ),
 )
 async def get_strategic_thinking_records(

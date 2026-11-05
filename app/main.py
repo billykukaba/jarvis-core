@@ -1,6 +1,7 @@
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.brain.router import router as brain_router
 from app.chat.router import router as chat_router
@@ -12,6 +13,10 @@ from app.api.proactive import router as proactive_router
 from app.achievements.router import achievements_router
 from app.agi_orchestrator.router import agi_orchestrator_router
 from app.autonomous_action_engine.router import autonomous_action_engine_router
+from app.fusion_action.router import fusion_action_router
+from app.chat_action.router import chat_action_router
+from app.discover_action.router import discover_action_router
+from app.content_preview.router import content_preview_router
 from app.autonomous_research_engine.router import autonomous_research_engine_router
 from app.activity_recognition_agent.router import activity_recognition_agent_router
 from app.avatar_animations.router import avatar_animations_router
@@ -26,6 +31,13 @@ from app.conversation_intelligence.router import conversation_intelligence_route
 from app.cognitive_growth_tracker.router import cognitive_growth_tracker_router
 from app.contacts.router import contacts_router
 from app.courses.router import courses_router
+from app.agent_ecosystem.router import agent_ecosystem_router
+from app.cognitive_super_core.router import cognitive_super_core_router
+from app.human_perception.router import human_perception_router
+from app.creative_intelligence.router import creative_router
+from app.sovereign_autonomy.router import sovereign_router
+from app.avatar_media.router import avatar_media_router
+from app.engines.router import engines_router
 from app.context_fusion_engine.router import context_fusion_engine_router
 from app.context.router import router as context_router
 from app.decision.router import router as decision_router
@@ -49,26 +61,26 @@ from app.image_understanding_agent.router import image_understanding_agent_route
 from app.intelligence_quotient_tracker.router import intelligence_quotient_tracker_router
 from app.interests.router import interests_router
 from app.journals.router import journals_router
-from app.jarvis_backup_recovery_manager.router import (
-    router as jarvis_backup_recovery_manager_router,
+from app.omni_backup_recovery_manager.router import (
+    router as omni_backup_recovery_manager_router,
 )
-from app.jarvis_security_manager.router import router as jarvis_security_manager_router
-from app.jarvis_deployment_manager.router import (
-    router as jarvis_deployment_manager_router,
+from app.omni_security_manager.router import router as omni_security_manager_router
+from app.omni_deployment_manager.router import (
+    router as omni_deployment_manager_router,
 )
-from app.jarvis_runtime_manager.router import router as jarvis_runtime_manager_router
-from app.jarvis_final_system_completion.router import (
-    router as jarvis_final_system_completion_router,
+from app.omni_runtime_manager.router import router as omni_runtime_manager_router
+from app.omni_final_system_completion.router import (
+    router as omni_final_system_completion_router,
 )
-from app.jarvis_core_final_integration.router import (
-    router as jarvis_core_final_integration_router,
+from app.omni_core_final_integration.router import (
+    router as omni_core_final_integration_router,
 )
-from app.jarvis_agi_core.router import router as jarvis_agi_core_router
-from app.jarvis_autonomous_core.router import router as jarvis_autonomous_core_router
-from app.jarvis_unified_memory.router import jarvis_unified_memory_router
-from app.jarvis_unified_agent_network.router import jarvis_unified_agent_network_router
-from app.jarvis_unified_voice_system.router import router as jarvis_unified_voice_system_router
-from app.jarvis_unified_vision_system.router import router as jarvis_unified_vision_system_router
+from app.omni_agi_core.router import router as omni_agi_core_router
+from app.omni_autonomous_core.router import router as omni_autonomous_core_router
+from app.omni_unified_memory.router import omni_unified_memory_router
+from app.omni_unified_agent_network.router import omni_unified_agent_network_router
+from app.omni_unified_voice_system.router import router as omni_unified_voice_system_router
+from app.omni_unified_vision_system.router import router as omni_unified_vision_system_router
 from app.knowledge.router import router as knowledge_router
 from app.knowledge_gap_detector.router import knowledge_gap_detector_router
 from app.knowledge_graph_engine.router import knowledge_graph_engine_router
@@ -137,17 +149,47 @@ from app.workflow_engine.router import workflow_engine_router
 
 logging.basicConfig(level=logging.DEBUG)
 
+# Official identity is OMNI. Historical /omni_* paths stay for compatibility.
+_OMNI_ROUTE_ALIASES = (
+    ("/omni_agi_core", "/omni_agi_core"),
+    ("/omni_autonomous_core", "/omni_autonomous_core"),
+    ("/omni_backup_recovery_manager", "/omni_backup_recovery_manager"),
+    ("/omni_core_final_integration", "/omni_core_final_integration"),
+    ("/omni_deployment_manager", "/omni_deployment_manager"),
+    ("/omni_final_system_completion", "/omni_final_system_completion"),
+    ("/omni_runtime_manager", "/omni_runtime_manager"),
+    ("/omni_security_manager", "/omni_security_manager"),
+    ("/omni_unified_agent_network", "/omni_unified_agent_network"),
+    ("/omni_unified_memory", "/omni_unified_memory"),
+    ("/omni_unified_vision_system", "/omni_unified_vision_system"),
+    ("/omni_unified_voice_system", "/omni_unified_voice_system"),
+)
+
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="JARVIS CORE",
+        title="OMNI CORE",
+        description=(
+            "OMNI Intelligence backend. Routes prefixed with /omni_* remain "
+            "the stable contract; matching /omni_* aliases are rewritten to them."
+        ),
         version="0.1",
     )
+
+    @app.middleware("http")
+    async def omni_legacy_path_alias(request: Request, call_next):
+        path = request.scope.get("path") or ""
+        for omni_prefix, omni_prefix in _OMNI_ROUTE_ALIASES:
+            if path == omni_prefix or path.startswith(omni_prefix + "/"):
+                request.scope["path"] = omni_prefix + path[len(omni_prefix) :]
+                break
+        return await call_next(request)
 
     @app.get("/")
     async def root() -> dict[str, str]:
         return {
-            "name": "JARVIS CORE",
+            "name": "OMNI CORE",
+            "identity": "OMNI",
             "version": "0.1",
         }
 
@@ -169,22 +211,26 @@ def create_app() -> FastAPI:
     app.include_router(interests_router)
     app.include_router(portfolio_router)
     app.include_router(journals_router)
-    app.include_router(jarvis_unified_memory_router)
-    app.include_router(jarvis_unified_agent_network_router)
-    app.include_router(jarvis_unified_voice_system_router)
-    app.include_router(jarvis_unified_vision_system_router)
+    app.include_router(omni_unified_memory_router)
+    app.include_router(omni_unified_agent_network_router)
+    app.include_router(omni_unified_voice_system_router)
+    app.include_router(omni_unified_vision_system_router)
     app.include_router(achievements_router)
     app.include_router(agi_orchestrator_router)
-    app.include_router(jarvis_agi_core_router)
-    app.include_router(jarvis_core_final_integration_router)
-    app.include_router(jarvis_final_system_completion_router)
-    app.include_router(jarvis_runtime_manager_router)
-    app.include_router(jarvis_deployment_manager_router)
-    app.include_router(jarvis_security_manager_router)
-    app.include_router(jarvis_backup_recovery_manager_router)
-    app.include_router(jarvis_autonomous_core_router)
+    app.include_router(omni_agi_core_router)
+    app.include_router(omni_core_final_integration_router)
+    app.include_router(omni_final_system_completion_router)
+    app.include_router(omni_runtime_manager_router)
+    app.include_router(omni_deployment_manager_router)
+    app.include_router(omni_security_manager_router)
+    app.include_router(omni_backup_recovery_manager_router)
+    app.include_router(omni_autonomous_core_router)
     app.include_router(activity_recognition_agent_router)
     app.include_router(autonomous_action_engine_router)
+    app.include_router(fusion_action_router)
+    app.include_router(chat_action_router)
+    app.include_router(discover_action_router)
+    app.include_router(content_preview_router)
     app.include_router(autonomous_research_engine_router)
     app.include_router(avatar_animations_router)
     app.include_router(awards_router)
@@ -277,6 +323,21 @@ def create_app() -> FastAPI:
     app.include_router(decision_router)
     app.include_router(docx_reader_agent_router)
     app.include_router(brain_router)
+    app.include_router(cognitive_super_core_router)
+    app.include_router(agent_ecosystem_router)
+    app.include_router(human_perception_router)
+    app.include_router(creative_router)
+    app.include_router(sovereign_router)
+    app.include_router(avatar_media_router)
+    app.include_router(engines_router)
+
+    # FUNET Web tourne sur un autre port et appelle cette API depuis le navigateur.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     return app
 

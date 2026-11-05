@@ -1,6 +1,6 @@
 """FastAPI routes for the Autonomous Action Engine.
 
-Plans, tracks and manages autonomous actions executed by Jarvis across tools,
+Plans, tracks and manages autonomous actions executed by OMNI across tools,
 systems and workflows.
 """
 
@@ -33,7 +33,7 @@ def parse_path_action_id(action_id: str) -> str:
     summary="Create autonomous action",
     description=(
         "Create a new autonomous action record for the specified user. "
-        "Plans, tracks and manages autonomous actions executed by Jarvis "
+        "Plans, tracks and manages autonomous actions executed by OMNI "
         "across tools, systems and workflows."
     ),
 )
@@ -58,7 +58,7 @@ async def create_autonomous_action(
     summary="Get all autonomous actions",
     description=(
         "Return all autonomous action records saved by the specified user. "
-        "Plans, tracks and manages autonomous actions executed by Jarvis "
+        "Plans, tracks and manages autonomous actions executed by OMNI "
         "across tools, systems and workflows."
     ),
 )

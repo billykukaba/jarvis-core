@@ -1,6 +1,6 @@
 """FastAPI routes for the Personal Knowledge Base Agent.
 
-Stores, organizes and manages the user's long-term knowledge base for Jarvis Intelligence.
+Stores, organizes and manages the user's long-term knowledge base for OMNI Intelligence.
 """
 
 from urllib.parse import unquote
@@ -35,7 +35,7 @@ def parse_path_knowledge_base_id(knowledge_base_id: str) -> str:
     description=(
         "Create a new personal knowledge record for the specified user. "
         "Stores, organizes and manages the user's long-term knowledge base "
-        "for Jarvis Intelligence."
+        "for OMNI Intelligence."
     ),
 )
 async def create_personal_knowledge_record(
@@ -63,7 +63,7 @@ async def create_personal_knowledge_record(
     description=(
         "Return all personal knowledge records saved by the specified user. "
         "Stores, organizes and manages the user's long-term knowledge base "
-        "for Jarvis Intelligence."
+        "for OMNI Intelligence."
     ),
 )
 async def get_personal_knowledge_records(

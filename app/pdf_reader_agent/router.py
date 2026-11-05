@@ -1,6 +1,6 @@
 """FastAPI routes for the PDF Reader Agent.
 
-Reads PDF files and extracts text for Jarvis Documentation Intelligence.
+Reads PDF files and extracts text for OMNI Documentation Intelligence.
 """
 
 from urllib.parse import unquote
@@ -30,7 +30,7 @@ def parse_path_pdf_id(pdf_id: str) -> str:
     summary="Create PDF reader record",
     description=(
         "Create a new PDF reader record for the specified user. "
-        "Reads PDF files and extracts text for Jarvis Documentation Intelligence."
+        "Reads PDF files and extracts text for OMNI Documentation Intelligence."
     ),
 )
 async def create_pdf_reader_record(
@@ -54,7 +54,7 @@ async def create_pdf_reader_record(
     summary="Get all PDF reader records",
     description=(
         "Return all PDF reader records saved by the specified user. "
-        "Reads PDF files and extracts text for Jarvis Documentation Intelligence."
+        "Reads PDF files and extracts text for OMNI Documentation Intelligence."
     ),
 )
 async def get_pdf_reader_records(

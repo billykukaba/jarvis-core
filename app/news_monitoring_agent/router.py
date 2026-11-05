@@ -1,7 +1,7 @@
 """FastAPI routes for the News Monitoring Agent.
 
 Monitors news sources, tracks articles, categories and priorities
-for Jarvis Internet Intelligence.
+for OMNI Internet Intelligence.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_news_id(news_id: str) -> str:
     description=(
         "Create a new news monitoring record for the specified user. "
         "Monitors news sources, tracks articles, categories and priorities "
-        "for Jarvis Internet Intelligence."
+        "for OMNI Internet Intelligence."
     ),
 )
 async def create_news_monitoring_record(
@@ -57,7 +57,7 @@ async def create_news_monitoring_record(
     description=(
         "Return all news monitoring records saved by the specified user. "
         "Monitors news sources, tracks articles, categories and priorities "
-        "for Jarvis Internet Intelligence."
+        "for OMNI Internet Intelligence."
     ),
 )
 async def get_news_monitoring_records(

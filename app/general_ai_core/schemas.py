@@ -11,10 +11,10 @@ class GeneralAICoreRecord(BaseModel):
             "examples": [
                 {
                     "core_id": "core_001",
-                    "core_name": "Jarvis Central Intelligence",
+                    "core_name": "OMNI Central Intelligence",
                     "core_purpose": (
                         "Coordinate reasoning, memory, context and autonomous "
-                        "decision-making across Jarvis."
+                        "decision-making across OMNI."
                     ),
                     "connected_engines": [
                         "context_fusion_engine",
@@ -42,14 +42,14 @@ class GeneralAICoreRecord(BaseModel):
     core_name: str = Field(
         min_length=1,
         description="Name of the general AI core",
-        examples=["Jarvis Central Intelligence"],
+        examples=["OMNI Central Intelligence"],
     )
     core_purpose: str = Field(
         min_length=1,
         description="Purpose of the general AI core",
         examples=[
             "Coordinate reasoning, memory, context and autonomous "
-            "decision-making across Jarvis."
+            "decision-making across OMNI."
         ],
     )
     connected_engines: list[str] = Field(

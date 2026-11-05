@@ -1,7 +1,7 @@
 """FastAPI routes for the User Timeline Engine.
 
 Tracks important user events, milestones, project progress, goals and personal
-history for Jarvis chronological memory.
+history for OMNI chronological memory.
 """
 
 from urllib.parse import unquote
@@ -32,7 +32,7 @@ def parse_path_timeline_id(timeline_id: str) -> str:
     description=(
         "Create a new user timeline record for the specified user. "
         "Tracks important user events, milestones, project progress, goals "
-        "and personal history for Jarvis chronological memory."
+        "and personal history for OMNI chronological memory."
     ),
 )
 async def create_user_timeline_record(
@@ -57,7 +57,7 @@ async def create_user_timeline_record(
     description=(
         "Return all user timeline records saved by the specified user. "
         "Tracks important user events, milestones, project progress, goals "
-        "and personal history for Jarvis chronological memory."
+        "and personal history for OMNI chronological memory."
     ),
 )
 async def get_user_timeline_records(

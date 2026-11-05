@@ -1,1 +1,1 @@
-"""JARVIS modular components."""
+"""OMNI modular components."""
