@@ -80,3 +80,11 @@ Aucun blocage. Push A10 en avance rapide : `9fa079b..d1ce4bb  main -> main`. Pus
 
 **La sauvegarde distante d’OMNI Core sur GitHub est réussie.**  
 Le contenu critique A10 (`d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65`) est sur `origin/main`. Les commits de rapport sont également poussés. Aucun secret publié. Aucune suppression destructive.
+
+## Vérification post-push (automatique)
+
+- Horodatage : 2026-12-10 13:04:32 +01:00
+- `git rev-parse HEAD` = `fa287f5cb5bbfc3694a6f3cfb4198db44b61049b`
+- `git rev-parse origin/main` = `fa287f5cb5bbfc3694a6f3cfb4198db44b61049b`
+- Correspondance : OUI
+- Tip court : `fa287f5`
