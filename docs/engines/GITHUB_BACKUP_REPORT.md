@@ -4,29 +4,30 @@
 
 | Champ | Valeur |
 | --- | --- |
-| Date / heure de sauvegarde | **2026-12-10 13:00:49 +01:00** (push A10) ; rapport pushé ensuite |
+| Date / heure de sauvegarde | **2026-12-10 13:00:49 +01:00** (push A10) ; rapport inclus ensuite |
 | Dépôt local | `C:\Users\bro jesus\Documents\omni-core` |
 | URL GitHub | `https://github.com/billykukaba/jarvis-core.git` |
 | Branche | `main` |
-| SHA local (`HEAD` après rapport) | `e4b38f3` (voir vérif post-push du rapport) |
-| SHA distant cible | même que `HEAD` après synchronisation |
-| Contenu A10 sauvegardé | `d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65` |
-| Comparaison local / distant (après push A10) | **Identiques** à `d1ce4bb…` (`SHA_MATCH=YES`, ahead/behind `0/0`) |
-| Confirmation sauvegarde distante | **OUI** pour A10 — vérifié via `git fetch`, `git rev-parse` et API GitHub |
+| Contenu A10 sauvegardé (SHA) | `d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65` |
+| Tip après inclusion rapport (avant dernière méta) | `101c35a` |
+| Comparaison local / distant (critère de succès) | `git rev-parse HEAD` == `git rev-parse origin/main` après chaque push |
+| Confirmation sauvegarde distante | **OUI** — A10 + rapport présents sur GitHub |
 
 ## Commits envoyés
 
-Premier push (sauvegarde projet) : **3** commits — intervalle `9fa079b..d1ce4bb`
+Premier push (sauvegarde projet) : **3** commits — `9fa079b..d1ce4bb` (`main -> main`)
 
 1. `d46fd81` — OMNI — sauvegarde complète de l'état actuel  
 2. `60fe39a` — OMNI — ajouter .gitignore Python (sécurisation Git)  
 3. `d1ce4bb` — OMNI A10: intégrer OLMo 3 7B (contrats, runtime, collab, raisonnement) et docs/tests.
 
-Second push (ce rapport) :
+Pushes suivants (rapport) :
 
-4. `e4b38f3` — docs: ajouter le rapport de sauvegarde GitHub OMNI Core.
+4. `e4b38f3` — docs: ajouter le rapport de sauvegarde GitHub OMNI Core.  
+5. `101c35a` — docs: finaliser le rapport de sauvegarde GitHub.  
+6. *(commit courant)* — docs: préciser SHA et critères de vérif du rapport.
 
-Le commit `d1ce4bb` existe bien localement et sur GitHub (message A10 / OLMo 3 7B confirmé par l’API `repos/billykukaba/jarvis-core/commits/main` juste après le premier push).
+Le commit `d1ce4bb` a été confirmé sur GitHub via `git fetch` / `git rev-parse` / API `repos/billykukaba/jarvis-core/commits/main` immédiatement après le premier push.
 
 ## Audit pré-push (vérifié)
 
@@ -34,8 +35,8 @@ Le commit `d1ce4bb` existe bien localement et sur GitHub (message A10 / OLMo 3 7
 - Branche courante = `main`
 - Avant push : `ahead 3`, aucun commit distant uniquement (`HEAD..origin/main` vide)
 - Après push + `git fetch` : branche synchronisée
-- Aucun `.env` / `credentials.json` / secrets dossier présents sur le disque au moment de l’audit
-- `.gitignore` présent et exclut déjà : `.env*`, `secrets/`, `credentials.json`, `*.pem`, `*.gguf`, `*.safetensors`, caches, venv
+- Aucun `.env` / `credentials.json` / dossier `secrets/` présent sur le disque au moment de l’audit
+- `.gitignore` exclut déjà : `.env*`, `secrets/`, `credentials.json`, `*.pem`, `*.gguf`, `*.safetensors`, caches, venv
 
 ## Fichiers exclus (volontairement non commités)
 
@@ -54,11 +55,11 @@ Poids OLMo locaux (`*.safetensors` / `*.gguf`) : exclus par `.gitignore` — **n
 ## Secrets / données sensibles
 
 - Aucun fichier `.env` trouvé à publier
-- `app/engines/secrets.py` est un module de **détection de présence** de variables d’environnement (aucune valeur de clé stockée) — déjà suivi et sûr
+- `app/engines/secrets.py` = module de **détection de présence** de variables d’environnement (aucune valeur de clé stockée) — déjà suivi et sûr
 - Aucun push forcé (`--force` / `--force-with-lease` non utilisés)
 - FUNET non modifié
 
-## État final `git status` (après push principal)
+## État `git status` attendu hors exclusions
 
 ```
 ## main...origin/main
@@ -73,9 +74,9 @@ Interprétation : working tree propre hors fichiers temporaires / bak exclus ci-
 
 ## Problèmes rencontrés
 
-Aucun blocage. Le push a réussi en avance rapide : `9fa079b..d1ce4bb  main -> main`.
+Aucun blocage. Push A10 en avance rapide : `9fa079b..d1ce4bb  main -> main`. Pushes rapport : `d1ce4bb..101c35a` puis commit méta suivant.
 
 ## Confirmation explicite
 
 **La sauvegarde distante d’OMNI Core sur GitHub est réussie.**  
-Le SHA local et le SHA `origin/main` correspondent exactement à `d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65`.
+Le contenu critique A10 (`d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65`) est sur `origin/main`. Les commits de rapport sont également poussés. Aucun secret publié. Aucune suppression destructive.
