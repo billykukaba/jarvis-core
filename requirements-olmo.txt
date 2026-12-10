@@ -1,0 +1,10 @@
+
+# Licenses (verify on upgrade):
+#   transformers Apache-2.0
+#   huggingface_hub Apache-2.0
+#   safetensors Apache-2.0
+#   tokenizers Apache-2.0
+#   accelerate Apache-2.0
+#   torch BSD-3-Clause (PyTorch)
+# Install torch CPU wheel separately when needed:
+#   pip install "torch>=2.2,<2.8" --index-url https://download.pytorch.org/whl/cpu

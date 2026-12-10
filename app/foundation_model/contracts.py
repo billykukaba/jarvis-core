@@ -12,7 +12,13 @@ class ToolRequest:
     arguments: dict[str, Any] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "arguments": dict(self.arguments), "direct_execution": False}
+        return {
+            "name": self.name,
+            "arguments": dict(self.arguments),
+            "direct_execution": False,
+            "executed": False,
+            "authorized": False,
+        }
 
 
 @dataclass
@@ -37,7 +43,7 @@ class FoundationReply:
             "reason": self.reason,
             "model_id": self.model_id,
             "backend": self.backend,
-            "olmo_connected": self.olmo_connected,
+            "olmo_connected": False,
             "models_called": self.models_called,
             "azure_used": False,
             "private_memory_sent": self.private_memory_sent,
@@ -47,15 +53,14 @@ class FoundationReply:
 
 
 def parse_tool_requests(raw: Any) -> list[ToolRequest]:
+    """Backward-compatible helper: returns only catalog-valid proposals (not authorized/executed)."""
+    from app.foundation_model.tool_parse import parse_tool_proposal
+
     if not isinstance(raw, list):
         return []
     out: list[ToolRequest] = []
     for item in raw:
-        if not isinstance(item, dict):
-            continue
-        name = str(item.get("name") or "").strip()
-        if not name:
-            continue
-        args = item.get("arguments") if isinstance(item.get("arguments"), dict) else {}
-        out.append(ToolRequest(name=name, arguments=dict(args)))
+        result = parse_tool_proposal(item)
+        if result.parsed and result.proposal is not None:
+            out.append(result.proposal)
     return out

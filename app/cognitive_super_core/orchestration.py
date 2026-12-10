@@ -477,15 +477,19 @@ class CognitiveSuperCore:
                     **preview,
                 }
             if foundation is None and routed == "omni_foundation_olmo":
-                from app.foundation_model.adapter import get_adapter
+                from app.foundation_model.collaboration import collaborate_in_cycle
 
-                foundation = get_adapter().generate(
+                # A10.5: single cycle path — collaborate (optional real OLMo via env),
+                # then continue run_sync. Never invent connection flags.
+                foundation = collaborate_in_cycle(
                     cycle_input.user_id,
                     cycle_input.utterance.strip(),
                     history=list(cycle_input.history),
+                    confirm=bool(cycle_input.sensitive_execute),
                 )
                 foundation["authorizes_action"] = False
-                foundation["olmo_connected"] = False
+                if not foundation.get("models_called"):
+                    foundation["olmo_connected"] = False
         if not utterance:
             return {
                 "correlation_id": correlation_id,
@@ -1107,6 +1111,25 @@ def _foundation_reply(utterance: str, foundation: dict[str, Any]) -> str:
     del utterance
     if foundation.get("olmo_connected") and str(foundation.get("text") or "").strip():
         return str(foundation.get("text")).strip()
+    collab = foundation.get("collaboration") if isinstance(foundation.get("collaboration"), dict) else {}
+    metrics = collab.get("metrics") if isinstance(collab.get("metrics"), dict) else {}
+    if collab.get("completed"):
+        executed = int(metrics.get("tools_executed") or 0)
+        blocked = int(metrics.get("tools_blocked") or 0)
+        engines = list(metrics.get("engines_run") or [])
+        agents = list(metrics.get("agents_run") or [])
+        bits = [
+            "Boucle collaborative OMNI exécutée",
+            f"outils_ok={executed}",
+            f"bloqués={blocked}",
+        ]
+        if engines:
+            bits.append("moteurs=" + ",".join(str(x) for x in engines[:5]))
+        if agents:
+            bits.append("agents=" + ",".join(str(x) for x in agents[:5]))
+        if not foundation.get("models_called"):
+            bits.append("OLMo non appelé (propositions injectées ou absentes)")
+        return ". ".join(bits) + "."
     reason = str(foundation.get("reason") or "foundation_model_backend_unavailable")
     return (
         f"Le modèle fondamental OLMo n'est pas connecté ({reason}). "
@@ -1115,15 +1138,27 @@ def _foundation_reply(utterance: str, foundation: dict[str, Any]) -> str:
 
 
 def _public_foundation(foundation: dict[str, Any]) -> dict[str, Any]:
+    models_called = bool(foundation.get("models_called"))
+    olmo_connected = bool(foundation.get("olmo_connected")) and models_called
+    collab = foundation.get("collaboration") if isinstance(foundation.get("collaboration"), dict) else {}
     return {
         "status": str(foundation.get("status") or ""),
         "reason": str(foundation.get("reason") or ""),
         "text": str(foundation.get("text") or ""),
         "tool_requests": list(foundation.get("tool_requests") or []),
+        "tool_proposals": list(foundation.get("tool_proposals") or []),
         "model_id": str(foundation.get("model_id") or ""),
         "backend": str(foundation.get("backend") or ""),
-        "olmo_connected": False,
-        "models_called": bool(foundation.get("models_called")),
+        "olmo_connected": olmo_connected,
+        "models_called": models_called,
+        "cycle_integration_validated": bool(foundation.get("cycle_integration_validated")),
+        "collaboration": {
+            "completed": bool(collab.get("completed")),
+            "mode": str(collab.get("mode") or ""),
+            "metrics": dict(collab.get("metrics") or {}),
+            "direct_execution_by_olmo": False,
+            "engine_results_untrusted": True,
+        },
         "azure_used": False,
         "authorizes_action": False,
         "private_memory_sent": bool(foundation.get("private_memory_sent")),

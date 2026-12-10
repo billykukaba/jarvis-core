@@ -22,8 +22,10 @@ Document de référence pour A9–A18, puis phases B et C.
 | A7 | Autonomie / collaboration | Pont cycle + HITL validé |
 | A8 | Moteurs / API / connecteurs | Registre + health + gate validés |
 | A9 | Sécurité / confidentialité | Validée techniquement (logiciel) ; **ne clôture pas A** |
-| A10 | Foundation Model OLMo | **En cours** — adaptateur + gate matériel ; poids non chargés |
-| A11–A18 | Voir inventaire ci-dessous | **À faire** |
+| A10 | Foundation Model OLMo | **En cours** — adaptateur + gate ; poids non chargés |
+| A11–A19 | Voir inventaire + Mission 0 | **À faire** |
+
+Plan détaillé : `docs/engines/MISSION_0_OLMO_INTEGRATION_PLAN.md`.
 
 ## Inventaire technique A10–A18
 
@@ -127,6 +129,16 @@ Besoin : bridges device sans secrets ; permissions OS explicites.
 
 Besoin : campagne E2E honnête (Web + Android + Core).
 
+### A19 — Exécution des commandes FUNET
+
+| Composant | État |
+| --- | --- |
+| Bridges FUNET ↔ OMNI | Partiels |
+| Catalogue d’actions + HITL | À formaliser |
+| OLMo → propose action → PermissionBoundary | Contrat A10 ; exécution A19 |
+
+Besoin : aucune action sensible sans confirmation ; journal d’audit ; pas de bypass agents.
+
 ## Phases B et C (aperçu)
 
 - **Phase B** : durcissement produit, latence, observabilité locale, parité FUNET complète.
@@ -136,4 +148,4 @@ Les détails C restent dans `docs/omni/bible/` (interne).
 
 ## Ordre d’exécution recommandé
 
-A10 → A11 → A13 (souvent bloquant pour A12/A14) → A14 → A15 → A12 → A16 → A17 → A18 → puis B/C.
+A10 → A11 → A13 (souvent bloquant pour A12/A14) → A14 → A15 → A12 → A16 → A17 → A19 → A18 → puis B/C.

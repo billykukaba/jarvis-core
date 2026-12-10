@@ -1,11 +1,10 @@
-"""Bridge OLMo adapter replies into the existing cognitive cycle as a signal."""
+"""Bridge OLMo / collaboration replies into the existing cognitive cycle as a signal."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from app.cognitive_super_core.orchestration import CycleInput
-from app.foundation_model.adapter import get_adapter
+from app.foundation_model.collaboration import assist_collaborative, env_allows_olmo_in_cycle
 
 
 def assist_with_foundation(
@@ -16,44 +15,21 @@ def assist_with_foundation(
     history: list[str] | None = None,
     sensitive_execute: bool = False,
     grants: list[str] | None = None,
+    proposed_tools: list[Any] | None = None,
+    call_olmo: bool | None = None,
+    reinterpret_with_olmo: bool = False,
 ) -> dict[str, Any]:
-    adapter = get_adapter()
-    foundation = adapter.generate(
+    """A10.5: collaborative assist through CognitiveSuperCore.run_sync (no second brain)."""
+    if call_olmo is None:
+        call_olmo = env_allows_olmo_in_cycle()
+    return assist_collaborative(
+        core,
         user_id,
         utterance,
         history=history,
+        sensitive_execute=sensitive_execute,
         grants=grants,
-        confirm=sensitive_execute,
+        proposed_tools=proposed_tools,
+        call_olmo=call_olmo,
+        reinterpret_with_olmo=reinterpret_with_olmo,
     )
-    signal = {
-        "status": foundation.get("status"),
-        "reason": foundation.get("reason") or "",
-        "text": foundation.get("text") or "",
-        "tool_requests": list(foundation.get("tool_requests") or []),
-        "olmo_connected": False,
-        "models_called": bool(foundation.get("models_called")),
-        "azure_used": False,
-        "authorizes_action": False,
-        "backend": foundation.get("backend") or "",
-        "model_id": foundation.get("model_id") or "",
-    }
-    cycle = core.run_sync(
-        CycleInput(
-            utterance=utterance,
-            user_id=user_id,
-            history=list(history or []),
-            signals={"foundation_model": signal},
-            sensitive_execute=sensitive_execute,
-        )
-    )
-    return {
-        "status": cycle.get("status"),
-        "capability_id": cycle.get("capability_id"),
-        "user_visible": cycle.get("user_visible") or "",
-        "authorized_action": bool(cycle.get("authorized_action")),
-        "foundation_model": cycle.get("foundation_model") or signal,
-        "olmo_connected": False,
-        "models_called": False,
-        "azure_used": False,
-        "invented": False,
-    }

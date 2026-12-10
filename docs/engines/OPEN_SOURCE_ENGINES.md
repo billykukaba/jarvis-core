@@ -122,13 +122,21 @@ Aucun poids téléchargé dans le dépôt. Adaptateur propriétaire OMNI uniquem
 
 | Composant | Source | Licence | Décision A10 |
 | --- | --- | --- | --- |
-| Poids `allenai/Olmo-3-7B-Instruct` | Hugging Face Ai2 | Apache-2.0 (carte HF) | **Non téléchargés** (≈13,6 Go BF16 ; machine insuffisante) |
-| Tokenizer / chat template | même dépôt HF | avec le modèle (Apache-2.0 annoncé) | Non téléchargés |
+| Poids `allenai/Olmo-3-7B-Instruct` | Hugging Face Ai2 | Apache-2.0 (carte HF) | **Téléchargés + SHA-256 OK** ; load réel A10.4 via offload |
+| Tokenizer / chat template | même dépôt HF | avec le modèle (Apache-2.0 annoncé) | **Locaux + testés** |
+| Accelerate CPU/disk offload | Hugging Face | Apache-2.0 | **Retenu A10.4** (`OMNI_OLMO_ALLOW_EXPERIMENTAL_LOAD=1`) |
+| bitsandbytes | Tim Dettmers | MIT | **Écarté** (CUDA requis ; torch CPU) |
+| llama-cpp-python / GGUF | communauté | MIT (+ dérivé Apache-2.0) | Backend prêt ; **GGUF non téléchargé** |
 | Dolma 3 / Dolci | Ai2 | à vérifier jeu par jeu | **Non intégrés** |
-| OLMo-core / open-instruct / OLMo-Eval | GitHub allenai | à confirmer fichier par fichier (souvent Apache-2.0) | Non vendored |
-| Transformers / torch | PyPI | Apache-2.0 / BSD-like | Non installés sur cette machine |
-| vLLM | GitHub vllm-project | Apache-2.0 | Écarté ici (GPU Kepler 2 Go) |
-| llama.cpp GGUF | GitHub ggml-org | MIT | Écarté tant que compatibilité `olmo3` non démontrée |
+| OLMo-core / open-instruct / OLMo-Eval | GitHub allenai | souvent Apache-2.0 | Non vendored |
+| Transformers 4.57.6 | PyPI / HF | Apache-2.0 | **Installé** (olmo3) |
+| torch 2.7.1+cpu | download.pytorch.org | BSD-3-Clause | **Installé** — CUDA=false |
+| huggingface_hub / safetensors / tokenizers | PyPI | Apache-2.0 | Installés |
+| vLLM | GitHub vllm-project | Apache-2.0 | Écarté (GPU Kepler 2 Go) |
+
+**A10.5 collaboration :** OLMo propose des outils (`list_engines` / `run_engine` / `list_agents` / `run_agent` / `multi_agent_collaborate`) ; parsing A10.1 + auth A9 ; exécution uniquement via le registre moteurs et `AgentOrchestrator` existants. Pas de second cycle. Inventaire honnête : 7 stubs `NOT_CONNECTED`, 2 fondation non chargés (`model_router` / `llm_gateway`), handlers disponibles pour le reste (dont gated).
+
+**A10.6 reasoning :** intent + plans structurés (`reasoning.py`) ; extraction d’appels d’outils depuis le texte OLMo (`tool_extract.py`) ; discovery complète des agents (`agent_discovery.py`) sans plafond artificiel à 20 — le sous-ensemble orchestrateur reste 20 ; modules HTTP `*_agent` et agents domain (chat/fusion/discover) sont découverts mais ne passent pas par `run_agent` sauf s’ils sont aussi dans l’orchestrateur.
 
 Références : `docs/engines/A10_STATUS.md`, `docs/engines/OLMO_INTEGRATION.md`.
 

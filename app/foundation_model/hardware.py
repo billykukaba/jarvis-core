@@ -6,16 +6,31 @@ import os
 import platform
 import shutil
 import subprocess
+import time
 from typing import Any
 
 from app.foundation_model.inventory import weight_bytes_total
 
+# A10.5: collaboration calls status/load gates often — cache probe to avoid
+# repeated nvidia-smi / disk walks that stall the cycle under low RAM.
+_PROBE_CACHE: dict[str, Any] | None = None
+_PROBE_CACHE_AT: float = 0.0
+_PROBE_TTL_S = 60.0
 
-def probe_hardware() -> dict[str, Any]:
+
+def probe_hardware(*, force: bool = False) -> dict[str, Any]:
+    global _PROBE_CACHE, _PROBE_CACHE_AT
+    now = time.monotonic()
+    if (
+        not force
+        and _PROBE_CACHE is not None
+        and (now - _PROBE_CACHE_AT) < _PROBE_TTL_S
+    ):
+        return dict(_PROBE_CACHE)
     ram_total = _ram_bytes()
     disk = shutil.disk_usage(os.environ.get("SystemDrive", "C:") + os.sep)
     gpu = _nvidia_query()
-    return {
+    body = {
         "os": platform.platform(),
         "python": platform.python_version(),
         "ram_total_bytes": ram_total,
@@ -29,9 +44,13 @@ def probe_hardware() -> dict[str, Any]:
         "vllm_installed": _module_present("vllm"),
         "llama_cpp_installed": _module_present("llama_cpp"),
     }
+    _PROBE_CACHE = body
+    _PROBE_CACHE_AT = now
+    return dict(body)
 
 
 def load_decision(*, quant_hint: str = "bf16") -> dict[str, Any]:
+    """Decide whether *full model load / inference* is safe on this host."""
     hw = probe_hardware()
     need = weight_bytes_total()
     ram = hw.get("ram_total_bytes") or 0
@@ -58,6 +77,33 @@ def load_decision(*, quant_hint: str = "bf16") -> dict[str, Any]:
         "download_authorized": False,
         "auto_download": False,
         "olmo_connected": False,
+        "scope": "full_model_load",
+    }
+
+
+def runtime_prepare_decision() -> dict[str, Any]:
+    """Decide whether the *runtime stack* (torch/transformers) can be prepared.
+
+    This is intentionally separate from load_decision: A10.2 may install and
+    probe the runtime even when full 7B load remains blocked.
+    """
+    hw = probe_hardware()
+    notes: list[str] = []
+    if not hw.get("torch_installed"):
+        notes.append("torch_missing")
+    if not hw.get("transformers_installed"):
+        notes.append("transformers_missing")
+    ram = hw.get("ram_total_bytes") or 0
+    if ram and ram < 4 * 1024**3:
+        notes.append("system_ram_very_low_for_imports")
+    ready = hw.get("torch_installed") and hw.get("transformers_installed")
+    return {
+        "runtime_prepare_allowed": bool(ready),
+        "notes": notes,
+        "hardware": hw,
+        "full_load": load_decision(),
+        "olmo_connected": False,
+        "scope": "runtime_prepare",
     }
 
 

@@ -1,43 +1,50 @@
 # État de référence A10 — Foundation Model (OLMo)
 
-**A10 n’est pas terminé.** Les poids n’ont pas été téléchargés ; aucune inférence réelle n’a été validée.
+**A10.4 VALIDÉ TECHNIQUEMENT (lent / expérimental)** sur host ≤8 GiB via `cpu_disk_offload`.  
+**A10.5 IMPLÉMENTÉ (collaboration)** — boucle propose→parse→A9→exécute via cycle unique.  
+**A10.6 IMPLÉMENTÉ (raisonnement / intentions / orchestration).**  
+**A10.7 VALIDATION : partielle** — crash natif `0xC0000005` sur gen réelle dans le cycle ; voir `A10_7_FINAL_REPORT.md`.  
+**Gate BF16 :** toujours **REFUSÉ** (non contourné).  
+**A11 :** ne pas démarrer.
 
 | Capacité | Statut | Note |
 | --- | --- | --- |
-| Variante cible `allenai/Olmo-3-7B-Instruct` | IDENTIFIÉE | Apache-2.0 (carte HF) |
-| Inventaire poids / tokenizer / stages | DOCUMENTÉ | BF16 ≈ 13,6 Go (3 shards) |
-| Adaptateur `OlmoAdapter` | VALIDÉ TECHNIQUEMENT (contrat) | Backend `unavailable` par défaut |
-| Pont cycle `foundation_model` | VALIDÉ TECHNIQUEMENT | Signal + routeur `omni_foundation_olmo` |
-| Gate matériel | VALIDÉ TECHNIQUEMENT | Chargement **refusé** sur cette machine |
-| `llm_gateway` / `model_router` | BRANCHÉS (non connectés) | `olmo_connected=false` |
-| Téléchargement des poids | NON FAIT | Confirmation humaine + machine adaptée requises |
-| Inférence réelle OLMo | NON VALIDÉE | Pas de torch/transformers installés |
-| Collaboration outils agents | CONTRAT PRÊT | Aucun outil exécuté par OLMo |
-| Azure | NON CONNECTÉ | Volontaire |
+| Variante `allenai/Olmo-3-7B-Instruct` | IDENTIFIÉE | Apache-2.0 ; rev `6e5971d9…` |
+| Runtime | Transformers 4.57.6 + torch 2.7.1+cpu | CUDA=false |
+| Tokenizer / poids locaux | OK | 3 shards SHA-256 |
+| Stratégie retenue | **`cpu_disk_offload`** | `OMNI_OLMO_ALLOW_EXPERIMENTAL_LOAD=1` |
+| Chargement / inférence A10.4 | **OK** | FR/EN/explain (lent) |
+| Boucle collaborative A10.5 | **OK** | Moteurs/agents réels ; propositions injectées ou modèle |
+| Raisonnement / intent / plan A10.6 | **OK (déterministe + contexte OLMo)** | `reasoning.py` ; plan ≠ autorisation |
+| Extraction outils depuis texte OLMo | **OK** | `tool_extract.py` + prompt `TOOL_CALL:` |
+| Catalogue outils | Étendu | + `propose_plan` ; `list_agents` multi-scope |
+| `olmo_connected` | **true seulement après gen OK + models_called** | false sans appel modèle |
+| `cycle_integration_validated` | **true après boucle parse/auth/exécute (ou blocage A9)** | via `collaboration.py` + `run_sync` |
+| 35 moteurs « tous opérationnels » | **NON** | 7 stubs + 2 fondation non chargés + 2 gated |
+| Agents orchestrateur | **20** | `run_agent` / scénarios |
+| Écosystème agents découvert | **>20** | orchestrateur + modules HTTP + pipelines domain |
+| 110 profils | Catalogue communication | **pas** 110 processus |
+| Azure | NON | volontaire |
 
-## Matériel mesuré (cette machine)
+## Sous-étapes
 
-| Ressource | Valeur mesurée |
+| Id | Statut |
 | --- | --- |
-| OS | Windows 10 (10.0.17763) |
-| Python | 3.11.9 |
-| RAM totale | ≈ 7,91 Go |
-| Disque libre | ≈ 785 Go |
-| GPU | NVIDIA GeForce GT 740M, **2048 MiB** VRAM, driver 376.54 |
-| iGPU | Intel HD Graphics 4600 |
-| torch / transformers / vLLM / llama_cpp | Absents |
+| A10.1–A10.5 | Faits |
+| A10.6 | **Fait techniquement** |
+| A10.7 | **Partiel** — crash gen réelle cycle ; rapport `A10_7_FINAL_REPORT.md` |
+| A11 | **Ne pas démarrer** |
 
-**Conclusion :** un 7B BF16 (~13,6 Go) ne peut pas être chargé ici. Même un Q4 CPU reste risqué avec OMNI sur 8 Go RAM. Pas de téléchargement automatique.
+## Modules A10.5–A10.6
 
-## Tests exécutés (cette session)
-
-| Suite | Résultat |
+| Module | Rôle |
 | --- | --- |
-| `tests.test_foundation_olmo_a10` (4) | OK |
-| `tests.test_engines` + `tests.test_engines_a8` | OK |
-| `tests.test_privacy_a9` | OK |
-| Total batch | **24/24 OK** |
-| Inférence réelle OLMo | **Non exécutée** (`olmo_connected=false`) |
-| Téléchargement poids | **Non effectué** |
+| `collaboration.py` | Boucle collaborative + plan seed + anti-boucle |
+| `ecosystem_inventory.py` | Inventaire moteurs + sous-ensemble 20 + lien écosystème |
+| `agent_discovery.py` | Inventaire **complet** agents (pas de plafond 20) |
+| `reasoning.py` | Intent + plan structuré |
+| `tool_extract.py` | Outils émis dans le texte OLMo |
+| `cycle_bridge.py` | Pont vers `run_sync` |
+| `tests/test_foundation_a10_6_reasoning.py` | Tests A10.6 (simulés + fake gen + OLMo gated) |
 
-Référence détaillée : `docs/engines/OLMO_INTEGRATION.md`.
+Preuves : `%LOCALAPPDATA%\omni-olmo\Olmo-3-7B-Instruct\omni_meta\a106_*.json`
