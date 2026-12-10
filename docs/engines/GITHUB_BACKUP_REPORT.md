@@ -4,26 +4,29 @@
 
 | Champ | Valeur |
 | --- | --- |
-| Date / heure de sauvegarde | **2026-12-10 13:00:49 +01:00** |
+| Date / heure de sauvegarde | **2026-12-10 13:00:49 +01:00** (push A10) ; rapport pushé ensuite |
 | Dépôt local | `C:\Users\bro jesus\Documents\omni-core` |
 | URL GitHub | `https://github.com/billykukaba/jarvis-core.git` |
 | Branche | `main` |
-| SHA local (`HEAD`) | `d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65` |
-| SHA distant (`origin/main`) | `d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65` |
-| Comparaison local / distant | **Identiques** (`SHA_MATCH=YES`, ahead/behind `0/0`) |
-| Confirmation sauvegarde distante | **OUI** — vérifié via `git fetch`, `git rev-parse` et API GitHub |
+| SHA local (`HEAD` après rapport) | `e4b38f3` (voir vérif post-push du rapport) |
+| SHA distant cible | même que `HEAD` après synchronisation |
+| Contenu A10 sauvegardé | `d1ce4bbfb9c34dc3bc6d4664cdcd26cfcabecd65` |
+| Comparaison local / distant (après push A10) | **Identiques** à `d1ce4bb…` (`SHA_MATCH=YES`, ahead/behind `0/0`) |
+| Confirmation sauvegarde distante | **OUI** pour A10 — vérifié via `git fetch`, `git rev-parse` et API GitHub |
 
 ## Commits envoyés
 
-Nombre de commits poussés vers `origin/main` : **3**
-
-Intervalle : `9fa079b..d1ce4bb` (`main -> main`)
+Premier push (sauvegarde projet) : **3** commits — intervalle `9fa079b..d1ce4bb`
 
 1. `d46fd81` — OMNI — sauvegarde complète de l'état actuel  
 2. `60fe39a` — OMNI — ajouter .gitignore Python (sécurisation Git)  
 3. `d1ce4bb` — OMNI A10: intégrer OLMo 3 7B (contrats, runtime, collab, raisonnement) et docs/tests.
 
-Le commit `d1ce4bb` existe bien localement et sur GitHub (message A10 / OLMo 3 7B confirmé par l’API `repos/billykukaba/jarvis-core/commits/main`).
+Second push (ce rapport) :
+
+4. `e4b38f3` — docs: ajouter le rapport de sauvegarde GitHub OMNI Core.
+
+Le commit `d1ce4bb` existe bien localement et sur GitHub (message A10 / OLMo 3 7B confirmé par l’API `repos/billykukaba/jarvis-core/commits/main` juste après le premier push).
 
 ## Audit pré-push (vérifié)
 
